@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 460" role="img" aria-labelledby="cs-title cs-desc">
+  <title id="cs-title">Combat signal flow</title>
+  <desc id="cs-desc">Weapons emit fire into physics for authoritative impacts and damage. Targets apply damage themselves. FX, audio, and UI listen to the same events for presentation. Solid edges are verified from source.</desc>
+  <defs>
+    <marker id="cs-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4a45"/></marker>
+    <style>
+      .t { font-family:"IBM Plex Sans","Segoe UI",sans-serif; fill:#15201c; }
+      .auth { fill:#e7eef8; stroke:#4d6a8a; stroke-width:1.5; }
+      .act { fill:#e8f2ec; stroke:#7f968a; stroke-width:1.5; }
+      .pres { fill:#fff8ef; stroke:#7f968a; stroke-width:1.5; }
+      .lbl { font-size:13px; font-weight:700; }
+      .sm { font-size:11px; fill:#45554e; }
+      .title { font-size:20px; font-weight:800; font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif; }
+      .arrow { stroke:#3d4a45; stroke-width:1.7; fill:none; marker-end:url(#cs-arrow); }
+      .hit { stroke:transparent; stroke-width:16; fill:none; }
+    </style>
+  </defs>
+  <rect width="900" height="460" fill="#f2efe8"/>
+  <text class="t title" x="28" y="36">Combat signals</text>
+  <text class="t sm" x="28" y="56">Intent → authority → target application → presentation. Select any element for details.</text>
+
+  <a href="#node-weapons" xlink:href="#node-weapons" class="dnode" data-vibekb-node="weapons">
+    <title>Weapons — open explanation</title>
+    <rect class="t act" x="40" y="110" width="150" height="64" rx="8"/>
+    <text class="t lbl" x="115" y="138" text-anchor="middle">Weapons</text>
+    <text class="t sm" x="115" y="156" text-anchor="middle">emit weapon:fire</text>
+  </a>
+  <a href="#node-physics" xlink:href="#node-physics" class="dnode" data-vibekb-node="physics">
+    <title>Physics — open explanation</title>
+    <rect class="t auth" x="280" y="110" width="160" height="64" rx="8"/>
+    <text class="t lbl" x="360" y="138" text-anchor="middle">Physics</text>
+    <text class="t sm" x="360" y="156" text-anchor="middle">impacts + damage:dealt</text>
+  </a>
+  <a href="#node-target" xlink:href="#node-target" class="dnode" data-vibekb-node="target">
+    <title>Target — open explanation</title>
+    <rect class="t act" x="540" y="110" width="160" height="64" rx="8"/>
+    <text class="t lbl" x="620" y="138" text-anchor="middle">Target</text>
+    <text class="t sm" x="620" y="156" text-anchor="middle">applies health</text>
+  </a>
+  <a href="#node-fx" xlink:href="#node-fx" class="dnode" data-vibekb-node="fx">
+    <title>FX — open explanation</title>
+    <rect class="t pres" x="200" y="280" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="270" y="305" text-anchor="middle">FX</text>
+    <text class="t sm" x="270" y="323" text-anchor="middle">particles / decals</text>
+  </a>
+  <a href="#node-audio" xlink:href="#node-audio" class="dnode" data-vibekb-node="audio">
+    <title>Audio — open explanation</title>
+    <rect class="t pres" x="380" y="280" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="450" y="305" text-anchor="middle">Audio</text>
+    <text class="t sm" x="450" y="323" text-anchor="middle">Web Audio synth</text>
+  </a>
+  <a href="#node-ui" xlink:href="#node-ui" class="dnode" data-vibekb-node="ui">
+    <title>UI HUD — open explanation</title>
+    <rect class="t pres" x="560" y="280" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="630" y="305" text-anchor="middle">UI HUD</text>
+    <text class="t sm" x="630" y="323" text-anchor="middle">hitmarkers / hurt</text>
+  </a>
+
+  <a href="#edge-weapons-emits-physics" xlink:href="#edge-weapons-emits-physics" class="dedge" data-vibekb-edge="weapons-emits-physics">
+    <title>weapon:fire / ballistics — verified</title>
+    <line class="hit" x1="190" y1="142" x2="278" y2="142"/>
+    <line class="arrow" x1="190" y1="142" x2="278" y2="142"/>
+  </a>
+  <a href="#edge-physics-emits-target" xlink:href="#edge-physics-emits-target" class="dedge" data-vibekb-edge="physics-emits-target">
+    <title>damage:dealt — verified</title>
+    <line class="hit" x1="440" y1="142" x2="538" y2="142"/>
+    <line class="arrow" x1="440" y1="142" x2="538" y2="142"/>
+  </a>
+  <a href="#edge-weapons-emits-fx" xlink:href="#edge-weapons-emits-fx" class="dedge" data-vibekb-edge="weapons-emits-fx">
+    <title>weapon:fire to FX — verified</title>
+    <line class="hit" x1="115" y1="174" x2="250" y2="278"/>
+    <line class="arrow" x1="115" y1="174" x2="250" y2="278"/>
+  </a>
+  <a href="#edge-physics-emits-fx" xlink:href="#edge-physics-emits-fx" class="dedge" data-vibekb-edge="physics-emits-fx">
+    <title>bullet:impact to FX — verified</title>
+    <line class="hit" x1="360" y1="174" x2="290" y2="278"/>
+    <line class="arrow" x1="360" y1="174" x2="290" y2="278"/>
+  </a>
+  <a href="#edge-events-to-audio" xlink:href="#edge-events-to-audio" class="dedge" data-vibekb-edge="events-to-audio">
+    <title>weapon:fire to Audio — verified</title>
+    <line class="hit" x1="160" y1="174" x2="430" y2="278"/>
+    <line class="arrow" x1="160" y1="174" x2="430" y2="278"/>
+  </a>
+  <a href="#edge-target-to-ui" xlink:href="#edge-target-to-ui" class="dedge" data-vibekb-edge="target-to-ui">
+    <title>damage:taken to UI — verified</title>
+    <line class="hit" x1="620" y1="174" x2="630" y2="278"/>
+    <line class="arrow" x1="620" y1="174" x2="630" y2="278"/>
+  </a>
+
+  <text class="t sm" x="28" y="390">Rule: emitters do not also subtract health. UI filters player-targeted damage:dealt before hitmarkers.</text>
+  <text class="t sm" x="28" y="412">Viewmodel lighting mismatch is a separate presentation risk — see warning viewmodel-light-rig-overbright.</text>
+</svg>

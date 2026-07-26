@@ -1,0 +1,90 @@
+{
+  "groups": [
+    {
+      "id": "boot-engine",
+      "title": "Boot & engine",
+      "description": "How the game starts, registers subsystems, steps the frame loop, handles input, and pre-warms shaders."
+    },
+    {
+      "id": "player",
+      "title": "Player control",
+      "description": "Movement state machine, camera feel, and player health."
+    },
+    {
+      "id": "combat",
+      "title": "Weapons & combat",
+      "description": "Procedural weapons, ADS, fire, reload, and travelling ballistics."
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "description": "Custom BVH, capsule controller, penetration, rigid bodies, and ragdolls."
+    },
+    {
+      "id": "world",
+      "title": "World & level",
+      "description": "Market-street geometry, props, collision registration, and practical lights."
+    },
+    {
+      "id": "rendering",
+      "title": "Rendering pipeline",
+      "description": "HDR frame graph, shadows, post stack, and separate viewmodel lighting."
+    },
+    {
+      "id": "look",
+      "title": "Materials & sky",
+      "description": "GPU procedural surfaces and physical atmosphere / IBL."
+    },
+    {
+      "id": "presentation",
+      "title": "FX, audio & UI",
+      "description": "Particles/decals, synthesized audio, and the DOM HUD."
+    },
+    {
+      "id": "ai",
+      "title": "Enemy AI",
+      "description": "Soldiers, navmesh pathing, perception, cover, and combat behaviour."
+    },
+    {
+      "id": "tooling",
+      "title": "Capture & QA tooling",
+      "description": "Deterministic screenshots, pixel gates, and gameplay profiling."
+    }
+  ],
+  "order": [
+    "boot-game",
+    "register-subsystems",
+    "run-frame-loop",
+    "handle-pointer-input",
+    "prewarm-shaders",
+    "select-quality-preset",
+    "move-player",
+    "feel-camera",
+    "track-player-health",
+    "build-procedural-weapons",
+    "fire-weapon",
+    "aim-down-sights",
+    "reload-weapon",
+    "simulate-ballistics",
+    "build-static-bvh",
+    "control-character-capsule",
+    "penetrate-surfaces",
+    "simulate-ragdolls",
+    "build-market-street",
+    "stabilise-point-lights",
+    "render-hdr-frame",
+    "cast-cascaded-shadows",
+    "composite-post-effects",
+    "light-viewmodel",
+    "forge-procedural-materials",
+    "render-physical-sky",
+    "spawn-combat-fx",
+    "synthesize-audio",
+    "render-hud",
+    "spawn-drive-ai",
+    "navigate-ai",
+    "capture-deterministic-shots",
+    "gate-visual-regressions",
+    "profile-gameplay"
+  ]
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="sm-title sm-desc">
+  <title id="sm-title">Agent maintenance loop for this repository</title>
+  <desc id="sm-desc">After code changes, an agent runs vibekb check, updates the .vibekb model for affected functionality, validates, and regenerates the static /docs snapshot.</desc>
+  <defs>
+    <marker id="sm-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4a45"/></marker>
+    <style>
+      .t { font-family:"IBM Plex Sans","Segoe UI",sans-serif; fill:#15201c; }
+      .box { fill:#e8f2ec; stroke:#7f968a; stroke-width:1.5; }
+      .lbl { font-size:13px; font-weight:700; }
+      .sm { font-size:11px; fill:#45554e; }
+      .title { font-size:18px; font-weight:800; }
+      .arrow { stroke:#3d4a45; stroke-width:1.7; fill:none; marker-end:url(#sm-arrow); }
+    </style>
+  </defs>
+  <rect width="760" height="280" fill="#f2efe8"/>
+  <text class="t title" x="24" y="34">Keep the model honest</text>
+  <text class="t sm" x="24" y="54">Process diagram for agents — not a gameplay call graph.</text>
+  <rect class="t box" x="30" y="100" width="150" height="58" rx="8"/>
+  <text class="t lbl" x="105" y="125" text-anchor="middle">Code changes</text>
+  <text class="t sm" x="105" y="143" text-anchor="middle">src/ or tools/</text>
+  <rect class="t box" x="220" y="100" width="150" height="58" rx="8"/>
+  <text class="t lbl" x="295" y="125" text-anchor="middle">vibekb check</text>
+  <text class="t sm" x="295" y="143" text-anchor="middle">drift + validate</text>
+  <rect class="t box" x="410" y="100" width="150" height="58" rx="8"/>
+  <text class="t lbl" x="485" y="125" text-anchor="middle">Update .vibekb</text>
+  <text class="t sm" x="485" y="143" text-anchor="middle">affected records</text>
+  <rect class="t box" x="600" y="100" width="140" height="58" rx="8"/>
+  <text class="t lbl" x="670" y="125" text-anchor="middle">Generate /docs</text>
+  <text class="t sm" x="670" y="143" text-anchor="middle">static snapshot</text>
+  <line class="arrow" x1="180" y1="129" x2="218" y2="129"/>
+  <line class="arrow" x1="370" y1="129" x2="408" y2="129"/>
+  <line class="arrow" x1="560" y1="129" x2="598" y2="129"/>
+  <text class="t sm" x="24" y="210">Also re-run topology-aware validation after diagram edits. Never hand-edit generated /docs HTML.</text>
+  <text class="t sm" x="24" y="232">Game behaviour must not be changed by VibeKB maintenance.</text>
+</svg>

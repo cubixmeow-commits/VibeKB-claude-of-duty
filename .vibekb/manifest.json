@@ -1,0 +1,24 @@
+{
+  "vibekb_version": "1.0",
+  "content_model": "functionality-first",
+  "updated": "2026-07-26",
+  "self_hosted": false,
+  "example_project": {
+    "name": "Claude of Duty (OVERWATCH)",
+    "is_sample": false,
+    "note": "Browser FPS built with Three.js r180 / WebGL2. All art is procedural. VibeKB model built read-only from source at the recorded commit."
+  },
+  "provenance": {
+    "name": "Claude of Duty (OVERWATCH)",
+    "source_repository": "https://github.com/cubixmeow-commits/VibeKB-claude-of-duty",
+    "source_subpath": "",
+    "source_branch": "main",
+    "source_commit": "d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25)",
+    "analyzed": "2026-07-26",
+    "verification_scope": "Source-traced analysis of src/, tools/, index.html, vite.config.js, package.json, ARCHITECTURE.md. No gameplay runtime execution in this session; verification is verified-from-source / inferred-from-source / not-verified. Capture and pixel-gate tooling was inspected from source only.",
+    "last_verified": "2026-07-26",
+    "updates_automatically": false,
+    "model_maintenance": "agent-maintained",
+    "freshness_note": "This model is a snapshot of the recorded source commit. It does not update itself when the game code changes. Re-run analysis after meaningful subsystem edits."
+  }
+}

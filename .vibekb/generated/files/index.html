@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Files that matter · Claude of Duty (OVERWATCH) — VibeKB</title>
+    <meta name="description" content="A living explanation of what Claude of Duty (OVERWATCH) currently does, how it works, what AI is changing, and why.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Web fonts are a progressive enhancement only. The stylesheet ships a
+         full system-font fallback stack, so the guide renders correctly with no
+         external CDN — required for offline and locked-down static hosting. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/guide.css">
+</head>
+<body data-mode="static">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html">
+                <span class="brand__mark">VibeKB</span>
+                <span class="brand__project">Claude of Duty (OVERWATCH)</span>
+            </a>
+            <form class="site-search" role="search" action="../search/index.html">
+                <label class="visually-hidden" for="site-search-input">Search guide</label>
+                <input id="site-search-input" name="q" type="search" placeholder="Search guide…" autocomplete="off">
+            </form>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="guide-sidebar"
+                hidden
+            >Menu</button>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <aside class="sidebar" id="guide-sidebar" aria-label="Guide navigation">
+        <nav class="sidebar-nav" aria-label="Guide sections">
+            <p class="sidebar-nav__label" id="nav-primary-label">Primary</p>
+            <ul class="sidebar-nav__list" aria-labelledby="nav-primary-label">
+                                                        <li>
+                        <a href="../index.html">
+                            Overview                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../functionality/index.html">
+                            Functionality                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../how-it-works/index.html">
+                            Architecture                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../diagrams/index.html">
+                            Diagrams                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../current-work/index.html">
+                            Current work                        </a>
+                    </li>
+                            </ul>
+
+                            <p class="sidebar-nav__label" id="nav-explore-label">Explore</p>
+                <ul class="sidebar-nav__list sidebar-nav__list--secondary" aria-labelledby="nav-explore-label">
+                                                                    <li>
+                            <a href="../data/index.html">
+                                Data &amp; storage                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../files/index.html" aria-current="page">
+                                Files that matter                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../changes/index.html">
+                                Changes                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../why/index.html">
+                                Decisions &amp; rationale                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../handoff/index.html">
+                                AI handoff                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../reference/index.html">
+                                Reference                            </a>
+                        </li>
+                                    </ul>
+                    </nav>
+    </aside>
+
+    <div class="app-main">
+                    <p class="generated-notice" role="note">
+                Generated output — this is a static snapshot rendered from <code>.vibekb/</code>. The
+                <code>.vibekb/</code> content is the source of truth. See <a href="../reference/index.html">Reference</a> for provenance.
+            </p>
+                
+        <main id="main" class="wrap">
+            <article class="view view-files">
+    <header class="page-head reading-column">
+        <p class="eyebrow">Files that matter</p>
+        <h1>The files worth understanding</h1>
+        <p class="lede">A curated list — not the whole repository. Each file says what it does, when it runs, and how safe it is to change.</p>
+    </header>
+
+            <div class="file-list">
+                            <section class="file-card" id="index.html">
+                    <div class="file-card__head">
+                        <h2><code>index.html</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Canvas/UI shell and module entry to src/main.js.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Every browser load.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/boot-game.html">Boot the game</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/main.js</code></dd></div>
+                                                                                                    <div><dt>Test after change</dt><dd>Load the page; confirm canvas exists and module boots.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/main.js">
+                    <div class="file-card__head">
+                        <h2><code>src/main.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Composition root: config, subsystem registration, prewarm, ready handshake.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Every boot.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/boot-game.html">Boot the game</a>
+                                                                                                                                                <a class="chip" href="../functionality/prewarm-shaders.html">Pre-warm shader programs before play</a>
+                                                                                                                                                <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/core/engine.js</code> <code class="chip chip--file">src/core/prewarm.js</code> <code class="chip chip--file">src/dev/shots.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                index.html                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Boot with and without ?capture=1; confirm __READY__.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/core/engine.js">
+                    <div class="file-card__head">
+                        <h2><code>src/core/engine.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Frame loop, shared scenes/cameras/time/rng/events/input context.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Every frame after start.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/run-frame-loop.html">Run the fixed-timestep frame loop</a>
+                                                                                                                                                <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/core/registry.js</code> <code class="chip chip--file">src/core/input.js</code> <code class="chip chip--file">src/core/config.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/main.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Confirm fixed-step behaviour; pump Engine.step in lockstep.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/core/registry.js">
+                    <div class="file-card__head">
+                        <h2><code>src/core/registry.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Subsystem registry + EventBus — the isolation mechanism.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Init and every event emit.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/core/engine.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Add a fake system with deps; confirm topo order and cycle errors.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/core/config.js">
+                    <div class="file-card__head">
+                        <h2><code>src/core/config.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Quality presets, physics Hz, unit constants.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Boot and when quality changes.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/select-quality-preset.html">Select a quality preset</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Switch ?q=low vs ultra; confirm passes disable.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/core/input.js">
+                    <div class="file-card__head">
+                        <h2><code>src/core/input.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Pointer lock and action map.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Every frame while attached.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/handle-pointer-input.html">Handle pointer lock and controls</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/core/engine.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Click canvas; verify lock and WASD/fire actions.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/core/prewarm.js">
+                    <div class="file-card__head">
+                        <h2><code>src/core/prewarm.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Shader pre-warm orchestration and pixel-neutrality constraints.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Once after init (default on).</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/prewarm-shaders.html">Pre-warm shader programs before play</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/render/index.js</code> <code class="chip chip--file">src/world/index.js</code> <code class="chip chip--file">src/ai/index.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/main.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>baseline + imagediff with prewarm=0 vs 1.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/core/rng.js">
+                    <div class="file-card__head">
+                        <h2><code>src/core/rng.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Deterministic RNG used instead of Math.random in gameplay/visuals.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Whenever systems need randomness.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/run-frame-loop.html">Run the fixed-timestep frame loop</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Capture twice; outputs should match in deterministic mode.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="ARCHITECTURE.md">
+                    <div class="file-card__head">
+                        <h2><code>ARCHITECTURE.md</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Multi-agent contract: ownership, events, surfaces, render integration rules.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Read before any subsystem edit.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a>
+                                                                                                                                                <a class="chip" href="../functionality/stabilise-point-lights.html">Keep visible point-light count stable</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Treat as policy; do not violate in new code.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/render/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/render/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">HDR pipeline owner, light budget, viewmodel pass, public render API.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Every frame.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/render-hdr-frame.html">Render an HDR frame</a>
+                                                                                                                                                <a class="chip" href="../functionality/light-viewmodel.html">Light the viewmodel separately</a>
+                                                                                                                                                <a class="chip" href="../functionality/cast-cascaded-shadows.html">Cast cascaded shadow maps</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/render/csm.js</code> <code class="chip chip--file">src/render/composite.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/core/engine.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Capture hero/weapon shots; watch program counts when editing lights.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/render/csm.js">
+                    <div class="file-card__head">
+                        <h2><code>src/render/csm.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Cascaded shadow maps implementation.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Each shadowed frame.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/cast-cascaded-shadows.html">Cast cascaded shadow maps</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/render/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Toggle quality cascades; check shadow stability.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/materials/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/materials/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Procedural material system entry / library access.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Boot before world/weapons.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/forge-procedural-materials.html">Forge procedural PBR materials</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/materials/generator.js</code> <code class="chip chip--file">src/materials/library.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/render/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Boot materials preview if present; check tiling surfaces.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/sky/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/sky/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Atmosphere, env map, volumetrics entry.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Boot + updates.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/render-physical-sky.html">Render physical sky and fog</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/render/index.js; src/materials/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Compare day/night shots.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/world/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/world/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Level build, practical lights, light-count stabilisation, collision registration.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Boot + lateUpdate.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/build-market-street.html">Build the market-street world</a>
+                                                                                                                                                <a class="chip" href="../functionality/stabilise-point-lights.html">Keep visible point-light count stable</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/world/builder.js</code> <code class="chip chip--file">src/world/layout.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/materials/index.js; src/physics/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Walk interiors; watch for shader compile spikes when editing lights.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/physics/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/physics/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Physics public API: BVH, characters, bullets, ragdolls, events.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>fixedUpdate + queries.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/build-static-bvh.html">Build the static world BVH</a>
+                                                                                                                                                <a class="chip" href="../functionality/control-character-capsule.html">Control character capsules</a>
+                                                                                                                                                <a class="chip" href="../functionality/penetrate-surfaces.html">Penetrate multi-layer surfaces</a>
+                                                                                                                                                <a class="chip" href="../functionality/simulate-ragdolls.html">Simulate ragdoll deaths</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/physics/bvh.js</code> <code class="chip chip--file">src/physics/character.js</code> <code class="chip chip--file">src/physics/penetration.js</code></dd></div>
+                                                                                                    <div><dt>Test after change</dt><dd>physics/selftest.js; fire through cover.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/physics/bvh.js">
+                    <div class="file-card__head">
+                        <h2><code>src/physics/bvh.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Binned-SAH static world BVH.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>After static mesh registration / rebuild.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/build-static-bvh.html">Build the static world BVH</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/physics/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Rebuild timing; raycast correctness.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/player/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/player/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Player facade: movement, camera, health, events.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Every simulation frame.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/move-player.html">Move the player character</a>
+                                                                                                                                                <a class="chip" href="../functionality/feel-camera.html">Apply first-person camera feel</a>
+                                                                                                                                                <a class="chip" href="../functionality/track-player-health.html">Track player health and damage</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/player/movement.js</code> <code class="chip chip--file">src/player/health.js</code> <code class="chip chip--file">src/player/camera.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/physics/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Exercise slide/mantle/damage.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/player/movement.js">
+                    <div class="file-card__head">
+                        <h2><code>src/player/movement.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Movement state machine at 120 Hz.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Player fixedUpdate.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/move-player.html">Move the player character</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/player/mantle.js</code> <code class="chip chip--file">src/player/tuning.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/player/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>feeltest / manual move cases.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/weapons/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/weapons/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Weapons facade: fire/reload/ADS/swap + events.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Player combat input.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/fire-weapon.html">Fire the current weapon</a>
+                                                                                                                                                <a class="chip" href="../functionality/reload-weapon.html">Reload the current weapon</a>
+                                                                                                                                                <a class="chip" href="../functionality/aim-down-sights.html">Aim down sights</a>
+                                                                                                                                                <a class="chip" href="../functionality/build-procedural-weapons.html">Build procedural weapon viewmodels</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/weapons/viewmodel.js</code> <code class="chip chip--file">src/weapons/ballistics.js</code> <code class="chip chip--file">src/weapons/defs.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/materials/index.js; src/physics/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Fire all three weapons; confirm events.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/weapons/materials.js">
+                    <div class="file-card__head">
+                        <h2><code>src/weapons/materials.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Weapon/hand materials including albedo crush for view light mismatch.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Weapon init.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/build-procedural-weapons.html">Build procedural weapon viewmodels</a>
+                                                                                                                                                <a class="chip" href="../functionality/light-viewmodel.html">Light the viewmodel separately</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Weapon close-ups; do not &#039;fix brightness&#039; without addressing the rig.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/weapons/ballistics.js">
+                    <div class="file-card__head">
+                        <h2><code>src/weapons/ballistics.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Travelling projectiles + tracer events.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>On fire.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/simulate-ballistics.html">Simulate travelling ballistics</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/physics/index.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/weapons/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Observe travel time/drop.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/fx/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/fx/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">FX event wiring, budgets, deferred self-prewarm.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>On combat events + frame 2 warm.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/spawn-combat-fx.html">Spawn combat FX</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/fx/particles.js</code> <code class="chip chip--file">src/fx/decals.js</code> <code class="chip chip--file">src/fx/lights.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/render/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>First shot after boot should not hitch if warm succeeded.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/ai/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/ai/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">AI system: soldiers, nav, squads, combat events.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Boot + updates.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/spawn-drive-ai.html">Spawn and drive enemy AI</a>
+                                                                                                                                                <a class="chip" href="../functionality/navigate-ai.html">Navigate AI on a nav grid</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/ai/agent.js</code> <code class="chip chip--file">src/ai/nav.js</code> <code class="chip chip--file">src/ai/squad.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/physics/index.js; src/world/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Force populate; engage firefight staging.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/ai/nav.js">
+                    <div class="file-card__head">
+                        <h2><code>src/ai/nav.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Nav grid + cover extraction from BVH.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>AI init / path requests.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/navigate-ai.html">Navigate AI on a nav grid</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/ai/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Inspect cover points; path budgets.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/ui/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/ui/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">HUD/menu orchestration and event filters.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Each frame after mount.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/render-hud.html">Render the HUD and menus</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/ui/crosshair.js</code> <code class="chip chip--file">src/ui/killfeed.js</code> <code class="chip chip--file">src/ui/menu.js</code></dd></div>
+                                                                            <div><dt>Depended on by</dt><dd>
+                                src/render/index.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>Verify hitmarker filtering for player damage.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/audio/index.js">
+                    <div class="file-card__head">
+                        <h2><code>src/audio/index.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Web Audio synthesis graph and event listeners.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>After user gesture + on events.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/synthesize-audio.html">Synthesize game audio</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/audio/mixer.js</code> <code class="chip chip--file">src/audio/spatial.js</code> <code class="chip chip--file">src/audio/weapons.js</code></dd></div>
+                                                                                                    <div><dt>Test after change</dt><dd>Click to unlock audio; fire and walk.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="src/dev/shots.js">
+                    <div class="file-card__head">
+                        <h2><code>src/dev/shots.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--warn">Understand dependencies first</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Named camera/pose shots and lockstep pump API for capture.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Capture harness / URL shot names.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/capture-deterministic-shots.html">Capture deterministic screenshots</a>
+                                                                                                </dd></div>
+                                                                                                    <div><dt>Depended on by</dt><dd>
+                                src/main.js                            </dd></div>
+                                                                            <div><dt>Test after change</dt><dd>tools/capture.mjs --list / one shot.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="tools/capture.mjs">
+                    <div class="file-card__head">
+                        <h2><code>tools/capture.mjs</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Single-shot Playwright capture entry.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Manual/CI capture.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/capture-deterministic-shots.html">Capture deterministic screenshots</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">src/dev/shots.js</code> <code class="chip chip--file">vite.config.js</code></dd></div>
+                                                                                                    <div><dt>Test after change</dt><dd>Capture one shot to shots/.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="tools/baseline.mjs">
+                    <div class="file-card__head">
+                        <h2><code>tools/baseline.mjs</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Isolated reproducible multi-shot baseline generator.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Before imagediff gates.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/capture-deterministic-shots.html">Capture deterministic screenshots</a>
+                                                                                                                                                <a class="chip" href="../functionality/gate-visual-regressions.html">Gate visual regressions with imagediff</a>
+                                                                                                </dd></div>
+                                                                            <div><dt>Depends on</dt><dd><code class="chip chip--file">tools/capture.mjs</code></dd></div>
+                                                                                                    <div><dt>Test after change</dt><dd>Run twice; confirm bit-identical.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="tools/imagediff.mjs">
+                    <div class="file-card__head">
+                        <h2><code>tools/imagediff.mjs</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--danger">High impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Per-pixel regression gate.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>After baseline vs candidate capture.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/gate-visual-regressions.html">Gate visual regressions with imagediff</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Introduce a 1px change; confirm non-zero exit.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="tools/profile.mjs">
+                    <div class="file-card__head">
+                        <h2><code>tools/profile.mjs</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Gameplay frame-time distribution + hitch attribution.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Perf investigations.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/profile-gameplay.html">Profile real gameplay performance</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Compare p50/p99 under motion.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="vite.config.js">
+                    <div class="file-card__head">
+                        <h2><code>vite.config.js</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--info">Moderate impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Dev server host/port/HMR flags required by the harness.</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>npm run dev / capture spawn.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/capture-deterministic-shots.html">Capture deterministic screenshots</a>
+                                                                                                                                                <a class="chip" href="../functionality/boot-game.html">Boot the game</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>Confirm 127.0.0.1:5173 reachable from Playwright.</dd></div>
+                                            </dl>
+                </section>
+                            <section class="file-card" id="package.json">
+                    <div class="file-card__head">
+                        <h2><code>package.json</code></h2>
+                        <div class="file-card__badges">
+                            <span class="badge badge--ok">Low impact</span>                                                            <span class="badge badge--ok">Verified from source</span>                                                    </div>
+                    </div>
+                    <p class="file-card__purpose">Scripts and dependencies (three + vite/playwright/pngjs).</p>
+                    <dl class="file-card__meta">
+                                                    <div><dt>Runs when</dt><dd>Install/build.</dd></div>
+                                                                            <div><dt>Implements</dt><dd>
+                                                                                                            <a class="chip" href="../functionality/boot-game.html">Boot the game</a>
+                                                                                                </dd></div>
+                                                                                                                            <div><dt>Test after change</dt><dd>npm install; npm run build.</dd></div>
+                                            </dl>
+                </section>
+                    </div>
+    </article>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <p><strong>VibeKB</strong> — Understand what your software is doing.</p>
+                <p class="muted">
+                    A living explanation generated from repository-owned content in <code>.vibekb/</code>.
+                    <a href="../index.html">About VibeKB</a>
+                </p>
+                <p class="muted site-footer__provenance">Static snapshot · generated 2026-07-26 20:20 UTC · source commit d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25) · not auto-updating</p>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="../assets/js/guide.js" defer></script>
+</body>
+</html>

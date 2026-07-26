@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "entry-html",
+      "title": "index.html",
+      "purpose": "Provides the WebGL canvas, UI mount, and module entry script.",
+      "location": "/",
+      "functionality": [
+        "boot-game"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "index.html",
+          "role": "entry point",
+          "reason": "Loads src/main.js as the browser entry."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "main-js",
+      "title": "main.js composition root",
+      "purpose": "Builds config, constructs Engine, registers eleven subsystems, awaits init, prewarms, starts.",
+      "location": "src",
+      "functionality": [
+        "boot-game",
+        "register-subsystems",
+        "prewarm-shaders"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/main.js",
+          "role": "entry point",
+          "reason": "Wires systems and boot handshake including __READY__."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "registry",
+      "title": "Registry",
+      "purpose": "Topologically sorts static deps and stores subsystem instances for ctx.get.",
+      "location": "src/core",
+      "functionality": [
+        "register-subsystems"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/core/registry.js",
+          "role": "primary implementation",
+          "reason": "Implements add/resolve/get and the EventBus."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "engine",
+      "title": "Engine",
+      "purpose": "Owns shared context and sequences input, fixedUpdate, update, lateUpdate, render.",
+      "location": "src/core",
+      "functionality": [
+        "run-frame-loop"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/core/engine.js",
+          "role": "primary implementation",
+          "reason": "Implements init/start/step frame order."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "prewarm",
+      "title": "Shader prewarm",
+      "purpose": "Compiles WebGL permutations before gameplay to avoid multi-second hitches.",
+      "location": "src/core",
+      "functionality": [
+        "prewarm-shaders"
+      ],
+      "warnings": [
+        "fx-self-warms-after-light-count"
+      ],
+      "files": [
+        {
+          "path": "src/core/prewarm.js",
+          "role": "primary implementation",
+          "reason": "Orchestrates compileAsync and subsystem prewarmMaterials hooks."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "render",
+      "title": "RenderSystem",
+      "purpose": "Draws the HDR frame graph at the end of each step.",
+      "location": "src/render",
+      "functionality": [
+        "render-hdr-frame"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/render/index.js",
+          "role": "primary implementation",
+          "reason": "Owns WebGLRenderer and render()."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "html-to-main",
+      "from": "entry-html",
+      "to": "main-js",
+      "mechanism": "instantiates",
+      "label": "loads module",
+      "explanation": "The HTML script tag loads src/main.js as an ES module, starting composition.",
+      "functionality": [
+        "boot-game"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "index.html",
+          "role": "caller",
+          "reason": "Declares the module script src."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "index.html script type=module src=/src/main.js",
+      "uncertainty": ""
+    },
+    {
+      "id": "main-to-engine",
+      "from": "main-js",
+      "to": "engine",
+      "mechanism": "instantiates",
+      "label": "new Engine",
+      "explanation": "main.js constructs Engine with the canvas and config, then adds subsystem classes.",
+      "functionality": [
+        "boot-game"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/main.js",
+          "role": "caller",
+          "reason": "Calls new Engine and engine.add(...)."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "src/main.js constructs Engine and registers systems",
+      "uncertainty": ""
+    },
+    {
+      "id": "engine-to-registry",
+      "from": "engine",
+      "to": "registry",
+      "mechanism": "delegates-to",
+      "label": "resolve deps",
+      "explanation": "Engine.init asks Registry.resolve to topo-sort subsystems before awaiting each init.",
+      "functionality": [
+        "register-subsystems"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/core/engine.js",
+          "role": "caller",
+          "reason": "init() calls this.registry.resolve()."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "engine.js init uses registry.resolve()",
+      "uncertainty": ""
+    },
+    {
+      "id": "main-to-prewarm",
+      "from": "main-js",
+      "to": "prewarm",
+      "mechanism": "calls",
+      "label": "await prewarm",
+      "explanation": "After init, main.js awaits prewarm(engine) unless ?prewarm=0.",
+      "functionality": [
+        "prewarm-shaders"
+      ],
+      "warnings": [
+        "fx-self-warms-after-light-count"
+      ],
+      "files": [
+        {
+          "path": "src/main.js",
+          "role": "caller",
+          "reason": "Invokes prewarm after engine.init."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "src/main.js prewarm call",
+      "uncertainty": ""
+    },
+    {
+      "id": "engine-to-render",
+      "from": "engine",
+      "to": "render",
+      "mechanism": "calls",
+      "label": "render each frame",
+      "explanation": "Engine.step ends by calling renderSystem.render(ctx) after lateUpdate.",
+      "functionality": [
+        "run-frame-loop",
+        "render-hdr-frame"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/core/engine.js",
+          "role": "caller",
+          "reason": "step() peeks render and calls render()."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "engine.js step() render call",
+      "uncertainty": ""
+    }
+  ]
+}
