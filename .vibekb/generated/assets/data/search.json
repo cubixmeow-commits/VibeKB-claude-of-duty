@@ -1,0 +1,870 @@
+[
+    {
+        "title": "Aim down sights",
+        "summary": "Blends the viewmodel and FOV into an ADS pose, scales sensitivity, and can engage the render ADS depth-of-field path while sights are up.",
+        "type": "functionality",
+        "url": "../functionality/aim-down-sights.html",
+        "body": "In one sentence ADS is a shared pose signal — weapons animate it, player gates it, render may blur backgrounds. Current behavior adsProgress 0..1 drives viewmodel and FOV adsFovScale . Player publishes ads on player:state . Optic geometry carefully budgets aperture so ADS does not read as a drainpipe documented in parts/models ."
+    },
+    {
+        "title": "Boot the game",
+        "summary": "Loads index.html, creates the Engine with canvas/config, awaits subsystem init, optionally prewarms, then starts the frame loop \\u2014 or shows a full-screen boot failure.",
+        "type": "functionality",
+        "url": "../functionality/boot-game.html",
+        "body": "In one sentence src/main.js is the composition root: it constructs the engine, registers eleven subsystems, initializes them, pre warms shaders, and starts rendering. Current behavior Query params drive mode: ?capture=1 enables deterministic config; ?lockstep=1 with capture disables free running frames for the pixel gate; ?q= selects a quality preset; ?prewarm=0 opts out of shader pre warm. Init failures render a fixed error <pre and rethrow. Step by step flow 1. Read URL search params and build config via createConfig . 2. Construct Engine { canvas, config } and .add each subsystem class. 3. await engine.init — registry topo sorts deps and awaits each init . 4. Install the shot API src/dev/shots.js . 5. Run prewarm engine unless disabled. 6. engine.start ; in lockstep mode pump BOOT FRAME"
+    },
+    {
+        "title": "Build the market-street world",
+        "summary": "Procedurally assembles an enterable ~120\\u00d7120 m market street from a modular building kit, interiors, ground, and instanced props, then registers collision.",
+        "type": "functionality",
+        "url": "../functionality/build-market-street.html",
+        "body": "In one sentence The level is a kitbash generated at boot — not a glTF scene. Current behavior Depends on materials + physics . Adds meshes to ctx.scene , registers static colliders with surface tags, places practical lights through the render light budget, and exposes spawn points for the player."
+    },
+    {
+        "title": "Build procedural weapon viewmodels",
+        "summary": "Assembles rifle, SMG, and pistol from dimensioned hard-surface parts plus gloved hands, with no external mesh or texture files.",
+        "type": "functionality",
+        "url": "../functionality/build-procedural-weapons.html",
+        "body": "In one sentence Weapons are code — kits of chamfered solids and published firearm dimensions merged into few draw calls. Current behavior Three weapons rifle , smg , pistol with defs/tuning in defs.js . Viewmodel lives in viewScene so it never clips world geometry. Materials intentionally crush albedo because the viewmodel light rig is ~20× world irradiance."
+    },
+    {
+        "title": "Build the static world BVH",
+        "summary": "Builds a binned-SAH BVH over the level triangle soup so raycasts and capsule sweeps are fast and deterministic.",
+        "type": "functionality",
+        "url": "../functionality/build-static-bvh.html",
+        "body": "In one sentence No physics library — a custom BVH is the broadphase for the whole game. Current behavior Public query API: raycast, sphereCast, capsuleCast, lineOfSight, groundHeight, etc. Hit records come from a ring pool do not stash . Header comments claim ~29k tris → ~14k nodes in ~22 ms."
+    },
+    {
+        "title": "Capture deterministic screenshots",
+        "summary": "Playwright harness boots Vite, waits for window.__READY__, applies named shots from src/dev/shots.js, and writes PNGs \\u2014 with a lockstep mode for reproducibility.",
+        "type": "functionality",
+        "url": "../functionality/capture-deterministic-shots.html",
+        "body": "In one sentence Screenshots are a first class engine feature — not a manual PrintScreen workflow. Current behavior baseline.mjs isolates each shot in a fresh page with a fixed frame budget bit identical across runs . shotset.mjs reuses one page faster, leaky . Vite binds 127.0.0.1; OW NO HMR=1 disables HMR during capture. These tools were not executed in this analysis session."
+    },
+    {
+        "title": "Cast cascaded shadow maps",
+        "summary": "Renders CSM into a sampler2DArray with texel snapping and PCSS-style contact hardening for the sun key light.",
+        "type": "functionality",
+        "url": "../functionality/cast-cascaded-shadows.html",
+        "body": "In one sentence Cascades use override materials — mesh.castShadow is ignored; owNoShadow is the only opt out. Current behavior AI off screen LOD relies on owNoShadow . Cascade count/size come from config.q ."
+    },
+    {
+        "title": "Composite post-processing",
+        "summary": "Applies GTAO, TAA with YCoCg variance clipping, motion blur, bloom pyramid, EV100 metering, grade LUT, and AgX tonemap per quality flags.",
+        "type": "functionality",
+        "url": "../functionality/composite-post-effects.html",
+        "body": "In one sentence Post is a budgeted stack — low preset disables most of it; ultra enables the full path. Current behavior ADS can engage DoF. Contact hardening / GTAO feed the composite. Deterministic capture resets temporal history when the shot API asks."
+    },
+    {
+        "title": "Control character capsules",
+        "summary": "Provides swept-capsule character controllers with step/slope handling used by the player (and available to AI).",
+        "type": "functionality",
+        "url": "../functionality/control-character-capsule.html",
+        "body": "In one sentence Locomotion asks to move; the capsule controller reports grounded state, blocked moves, and landing speed. Current behavior Supports resize for crouch, teleport, ground surface name for footsteps/FX. Stepped at 120 Hz from fixedUpdate ."
+    },
+    {
+        "title": "Apply first-person camera feel",
+        "summary": "Springs and camera rig produce recoil/land/ADS-responsive view bob and feel on top of the player capsule eye position.",
+        "type": "functionality",
+        "url": "../functionality/feel-camera.html",
+        "body": "In one sentence Camera feel is a presentation layer on the movement rig — not a second physics body. Current behavior Reads movement/health/ADS state; writes camera pose used by render and the separate viewmodel camera for the weapon scene."
+    },
+    {
+        "title": "Fire the current weapon",
+        "summary": "On fire input, respects fire mode and RPM, emits weapon:fire / weapon:shell, drives recoil and ballistics, and notifies FX/audio/UI through the event bus.",
+        "type": "functionality",
+        "url": "../functionality/fire-weapon.html",
+        "body": "In one sentence Firing is an event — weapons emit weapon:fire ; physics owns impacts. Current behavior tryFire honors auto/burst/semi, spread, and ammo. Emits canonical weapon:fire with origin/dir/seed and weapon:shell with case dimensions. Viewmodel plays recoil springs. Empty dry fire still signals listeners."
+    },
+    {
+        "title": "Forge procedural PBR materials",
+        "summary": "GPU texture forge generates tiling PBR sets (concrete, brick, metal, wood, fabric, \\u2026) with noise, Sobel normals, parallax, and triplanar helpers \\u2014 no image files.",
+        "type": "functionality",
+        "url": "../functionality/forge-procedural-materials.html",
+        "body": "In one sentence Every surface is synthesized — the ceiling of code made texture is a known visual limit. Current behavior Shared library consumed by world and others. Respects anisotropy from quality preset. README notes close range surfaces still read as procedural noise vs photographed reality."
+    },
+    {
+        "title": "Gate visual regressions with imagediff",
+        "summary": "Per-pixel PNG comparison exits non-zero if any pixel moved — the enforcement mechanism for optimization-must-not-change-the-image.",
+        "type": "functionality",
+        "url": "../functionality/gate-visual-regressions.html",
+        "body": "In one sentence If a change claims to be pixel neutral, imagediff is the proof — not an assertion in prose. Current behavior Used to prove pre warm neutrality and optimization passes. Depends on reproducible baselines from baseline.mjs , not shotset.mjs ."
+    },
+    {
+        "title": "Handle pointer lock and controls",
+        "summary": "Binds keyboard/mouse to named actions, requests pointer lock on click, and exposes per-frame pressed/held/axis state to subsystems.",
+        "type": "functionality",
+        "url": "../functionality/handle-pointer-input.html",
+        "body": "In one sentence Input translates DOM events into an action map used by player, weapons, and UI. Current behavior WASD/arrows move; mouse look while pointer locked; LMB fire, RMB ADS, R reload, Shift sprint, Ctrl crouch, Space jump, Q/E lean, Esc releases lock UI treats as pause . Left click requests pointer lock when unlocked."
+    },
+    {
+        "title": "Light the viewmodel separately",
+        "summary": "Draws hands/weapon in viewScene with a dedicated light rig and cleared depth so the gun never clips world geometry — at the cost of large irradiance mismatch vs the world.",
+        "type": "functionality",
+        "url": "../functionality/light-viewmodel.html",
+        "body": "In one sentence Separate view lighting fixes clipping and sun behind gun blackouts, but over lights the gun. Current behavior Source comments and weapons/materials.js state the rig delivers ~20× irradiance per unit albedo vs the world; weapon albedos are crushed ~1/3 to compensate, capping material separation on the most looked at object. Status partial : feature works, visual fidelity intentionally compromised."
+    },
+    {
+        "title": "Move the player character",
+        "summary": "A 120 Hz interruptible movement state machine drives stand/crouch/prone/sprint/tactical-sprint/slide/jump/fall/mantle/vault plus lean, colliding through the physics capsule controller.",
+        "type": "functionality",
+        "url": "../functionality/move-player.html",
+        "body": "In one sentence Movement owns locomotion state; physics owns the swept capsule that makes it collide. Current behavior Emits player:state , player:land , player:footstep , player:jump , player:mantle . Mantle uses physics capsule sweeps for ledge detection. Fall damage applies through Health when landing speed exceeds thresholds."
+    },
+    {
+        "title": "Navigate AI on a nav grid",
+        "summary": "Extracts a walkability grid and cover points from the physics BVH, then rations A* / string-pulling path solves per frame.",
+        "type": "functionality",
+        "url": "../functionality/navigate-ai.html",
+        "body": "In one sentence Navigation is derived from the same static world the player collides with — one source of truth. Current behavior pathsPerFrame budget prevents AI from blowing the frame. Cover map scores peek positions for squad tactics."
+    },
+    {
+        "title": "Penetrate multi-layer surfaces",
+        "summary": "Bullet queries continue through materials with penetration budgets, tagging each impact with surface type for FX and audio.",
+        "type": "functionality",
+        "url": "../functionality/penetrate-surfaces.html",
+        "body": "In one sentence Entry and exit impacts are first class — cover and thin walls are not binary blockers. Current behavior Emits bullet:impact with point/normal/surface/incident/damage. Surface vocabulary shared with FX/audio/footsteps."
+    },
+    {
+        "title": "Pre-warm shader programs before play",
+        "summary": "Compiles WebGL program permutations during boot so gameplay does not hitch on first draw; intended to be pixel-neutral versus the baseline gate.",
+        "type": "functionality",
+        "url": "../functionality/prewarm-shaders.html",
+        "body": "In one sentence Move shader compilation to boot so Retina gameplay does not stall for multi second lazy compiles. Current behavior Uses renderer.compileAsync plus subsystem prewarmMaterials hooks render/world/ai . fx is excluded and self warms on frame 2 because its cache key depends on the settled visible light count. RENDER SHADOW WARM is deliberately false — measured non pixel neutral when driven from core. Evidence from source comments Without pre warm, profiling saw 86 programs compiling in play and 3.1–3.9 s stalls. README reports 0 shader compiles during play after the fix."
+    },
+    {
+        "title": "Profile real gameplay performance",
+        "summary": "Runs a gameplay profiler at real device pixel ratio and reports frame-time distributions plus hitch attribution via per-frame WebGL program counts.",
+        "type": "functionality",
+        "url": "../functionality/profile-gameplay.html",
+        "body": "In one sentence Median FPS lied — the profiler exists because multi second shader stalls hid behind high static camera averages. Current behavior Attributes hitches to program compiles and other counters. Playtest script exercises movement/fire smoke. Not executed in this session."
+    },
+    {
+        "title": "Register and resolve subsystems",
+        "summary": "Each gameplay domain is a class with static id/deps; the Registry topo-sorts them and exposes runtime lookup via ctx.get without cross-imports.",
+        "type": "functionality",
+        "url": "../functionality/register-subsystems.html",
+        "body": "In one sentence Subsystems never import each other; they declare static deps and fetch peers through ctx.get id . Current behavior Registry.add rejects duplicate ids. resolve DFS topo sorts, throwing on cycles or missing deps. with method caches systems implementing a lifecycle method in dependency order. Systems registered render, materials, sky, world, physics, player, weapons, fx, ai, ui, audio — as listed in src/main.js and ARCHITECTURE.md ."
+    },
+    {
+        "title": "Reload the current weapon",
+        "summary": "Plays a phased reload clip, emits weapon:reload phase events, and restocks the magazine from reserve when the clip completes.",
+        "type": "functionality",
+        "url": "../functionality/reload-weapon.html",
+        "body": "In one sentence Reload is a timeline of phases start / magout / magin / end other systems can hear. Current behavior No op if full or out of reserve. Audio and UI subscribe to phase events for foley and prompts."
+    },
+    {
+        "title": "Render an HDR frame",
+        "summary": "Owns WebGLRenderer and the frame graph: prepass, shadows, forward/world, viewmodel, TAA, motion blur, bloom, exposure, and AgX composite.",
+        "type": "functionality",
+        "url": "../functionality/render-hdr-frame.html",
+        "body": "In one sentence Render is the only subsystem that draws — others register meshes, lights, and optional passes. Current behavior Exposes renderer , registerPass , addLight , requestEnvMap , depth/velocity textures, screenSize . Honors userData.owNoPrepass / owNoShadow . Quality flags gate expensive passes."
+    },
+    {
+        "title": "Render the HUD and menus",
+        "summary": "Mounts a DOM/CSS HUD \\u2014 crosshair, hitmarkers, damage indicators, health, ammo, compass, minimap, killfeed, prompts \\u2014 and a pause menu tied to pointer-lock state.",
+        "type": "functionality",
+        "url": "../functionality/render-hud.html",
+        "body": "In one sentence UI is DOM on top of the WebGL canvas, driven by the same event vocabulary as audio/FX. Current behavior Filters damage:dealt so player targeted damage does not draw enemy hitmarkers. Minimap bakes asynchronously after a few frames. Pause opens when pointer lock is lost."
+    },
+    {
+        "title": "Render physical sky and fog",
+        "summary": "Builds atmospheric scattering, time-of-day celestial bodies, PMREM env maps, volumetric fog and light shafts for IBL and backdrop.",
+        "type": "functionality",
+        "url": "../functionality/render-physical-sky.html",
+        "body": "In one sentence Sky is both backdrop and lighting — it feeds PMREM for material reflections. Current behavior Volumetrics gated by quality. Indirect light remains an approximation README: not real GI ."
+    },
+    {
+        "title": "Run the fixed-timestep frame loop",
+        "summary": "Each animation frame begins input, steps physics at 120 Hz with a spiral-of-death cap, runs update/lateUpdate, then asks render to draw.",
+        "type": "functionality",
+        "url": "../functionality/run-frame-loop.html",
+        "body": "In one sentence The Engine owns sequencing only — it does not know what any subsystem does. Frame order 1. input.beginFrame 2. fixedUpdate FIXED DT up to MAX SUBSTEPS 8 at 120 Hz 3. update dt then lateUpdate dt 4. renderSystem.render ctx 5. input.endFrame Notes time.alpha interpolates between physics steps. Raw dt is clamped to 0.1s. Capture lockstep uses step without scheduling its own rAF loop."
+    },
+    {
+        "title": "Select a quality preset",
+        "summary": "Maps low/medium/high/ultra presets to render-scale, shadows, TAA/GTAO/SSR/volumetrics, and particle/decal budgets that every subsystem must respect.",
+        "type": "functionality",
+        "url": "../functionality/select-quality-preset.html",
+        "body": "In one sentence config.q is the single quality surface — subsystems must not exceed its budgets. Current behavior Presets toggle expensive passes and set particleBudget / decalBudget / shadowMapSize / cascades . Capture uses the same path so shots are reproducible under a chosen preset."
+    },
+    {
+        "title": "Simulate travelling ballistics",
+        "summary": "Spawns projectiles with travel time, gravity, and drag; physics performs multi-layer penetration and emits bullet:impact / damage:dealt.",
+        "type": "functionality",
+        "url": "../functionality/simulate-ballistics.html",
+        "body": "In one sentence Weapons own flight presentation; physics owns hit/penetration authority. Current behavior ProjectileSim emits bullet:tracer . physics.fireBullet walks layers, emitting bullet:impact on entry and exit and damage:dealt when a damageable target is hit. Surface types come from the shared vocabulary in ARCHITECTURE.md / physics/surfaces.js ."
+    },
+    {
+        "title": "Simulate ragdoll deaths",
+        "summary": "Creates PBD ragdolls (optionally from a skinned skeleton) on actor death and steps them with the impulse rigid-body world.",
+        "type": "functionality",
+        "url": "../functionality/simulate-ragdolls.html",
+        "body": "In one sentence Death leaves a physical body — AI emits actor:death , physics can own the ragdoll unless told to ignore death events. Current behavior Also supports debris rigid bodies for FX. All stepped deterministically off ctx.rng at 120 Hz."
+    },
+    {
+        "title": "Spawn combat FX",
+        "summary": "Listens for weapon/impact/explosion events and renders GPU particles, decals, tracers, muzzle flash, shells, and local lights within quality budgets.",
+        "type": "functionality",
+        "url": "../functionality/spawn-combat-fx.html",
+        "body": "In one sentence FX is event driven presentation — it never authorizes hits. Current behavior Budgets from config.q.particleBudget / decalBudget . Self warms materials on frame 2 after light count stabilizes. Attaches some layers to viewScene when a viewmodel is present without changing the visible light permutation mid frame incorrectly."
+    },
+    {
+        "title": "Spawn and drive enemy AI",
+        "summary": "Builds skinned procedural soldiers with perception, state machines, weapons, hit zones, and squad behaviours, emitting combat events into the shared bus.",
+        "type": "functionality",
+        "url": "../functionality/spawn-drive-ai.html",
+        "body": "In one sentence Enemies are full agents on the event bus — they shoot with the same event types as the player. Current behavior Emits weapon:fire , bullet:tracer , damage:dealt , actor:death . LOD drops animation rate and owNoShadow when irrelevant. Characters still read as mannequins at distance README . Capture mode may not populate the garrison by default forcePopulate exists ."
+    },
+    {
+        "title": "Keep visible point-light count stable",
+        "summary": "Parks ballast lights and/or zeros intensity without toggling visibility so Three.js does not recompile every lit material when lamps cull.",
+        "type": "functionality",
+        "url": "../functionality/stabilise-point-lights.html",
+        "body": "In one sentence Visible point light count is a shader permutation key — changing it mid play causes multi hundred ms stalls. Current behavior World mirrors the renderer fade test because cull runs after lateUpdate . FX drives intensity to 0 while leaving visible true. Measured: +33–36 programs and 640–900 ms when a lamp crosses its radius incorrectly."
+    },
+    {
+        "title": "Synthesize game audio",
+        "summary": "Builds a Web Audio graph after a user gesture and synthesizes weapons, foley, voice barks, ambience, HRTF spatialisation, convolution reverb, and occlusion \\u2014 with zero audio files.",
+        "type": "functionality",
+        "url": "../functionality/synthesize-audio.html",
+        "body": "In one sentence If it makes sound, it was synthesized — there are no audio assets in the repo. Current behavior All public play methods are no ops never throws before the graph exists. Uses physics probes for occlusion/space classification. Buses: weapons/ui/voice/ambience/etc."
+    },
+    {
+        "title": "Track player health and damage",
+        "summary": "Applies incoming damage:dealt aimed at the local player, regenerates, emits damage:taken, and drives a low-health render pass.",
+        "type": "functionality",
+        "url": "../functionality/track-player-health.html",
+        "body": "In one sentence Damage is applied by the target's listener — emitters must not also subtract health. Current behavior Player sets isPlayer = true . Filters damage:dealt for self, applies Health.damage, emits damage:taken / player:health . Low health post pass registers with render. Hitbox disabled when dead."
+    },
+    {
+        "title": "Boot & engine",
+        "summary": "How the game starts, registers subsystems, steps the frame loop, handles input, and pre-warms shaders.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-boot-engine",
+        "body": ""
+    },
+    {
+        "title": "Player control",
+        "summary": "Movement state machine, camera feel, and player health.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-player",
+        "body": ""
+    },
+    {
+        "title": "Weapons & combat",
+        "summary": "Procedural weapons, ADS, fire, reload, and travelling ballistics.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-combat",
+        "body": ""
+    },
+    {
+        "title": "Physics",
+        "summary": "Custom BVH, capsule controller, penetration, rigid bodies, and ragdolls.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-physics",
+        "body": ""
+    },
+    {
+        "title": "World & level",
+        "summary": "Market-street geometry, props, collision registration, and practical lights.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-world",
+        "body": ""
+    },
+    {
+        "title": "Rendering pipeline",
+        "summary": "HDR frame graph, shadows, post stack, and separate viewmodel lighting.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-rendering",
+        "body": ""
+    },
+    {
+        "title": "Materials & sky",
+        "summary": "GPU procedural surfaces and physical atmosphere / IBL.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-look",
+        "body": ""
+    },
+    {
+        "title": "FX, audio & UI",
+        "summary": "Particles/decals, synthesized audio, and the DOM HUD.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-presentation",
+        "body": ""
+    },
+    {
+        "title": "Enemy AI",
+        "summary": "Soldiers, navmesh pathing, perception, cover, and combat behaviour.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-ai",
+        "body": ""
+    },
+    {
+        "title": "Capture & QA tooling",
+        "summary": "Deterministic screenshots, pixel gates, and gameplay profiling.",
+        "type": "functional area",
+        "url": "../functionality/index.html#grp-tooling",
+        "body": ""
+    },
+    {
+        "title": "Combat signal flow",
+        "summary": "How a shot becomes impacts, damage, and presentation across weapons, physics, the target, FX, audio, and UI.",
+        "type": "diagram",
+        "url": "../diagrams/index.html#combat-signal-flow",
+        "body": "What am I looking at? A single combat chain: intent fire → authority physics → target application → presentation . Why it matters Editing the wrong side of this chain causes double damage, silent hits, or HUD lies. Presentation systems must not authorize hits. What is uncertain Balance values and feel were not playtested in this session."
+    },
+    {
+        "title": "Weapons",
+        "summary": "Accepts fire input, plays viewmodel recoil, emits weapon:fire and starts projectile presentation.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-weapons",
+        "body": "src/weapons/index.js tryFire emits weapon:fire and drives ballistics."
+    },
+    {
+        "title": "Physics",
+        "summary": "Authoritative ray/penetration queries; emits bullet:impact and damage:dealt.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-physics",
+        "body": "src/physics/index.js fireBullet emits impact/damage events."
+    },
+    {
+        "title": "Target (player/AI)",
+        "summary": "Listens for damage:dealt aimed at itself and applies health changes.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-target",
+        "body": "src/player/health.js Applies damage and emits damage:taken."
+    },
+    {
+        "title": "FX",
+        "summary": "Spawns tracers, impacts, decals, muzzle flash from combat events.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-fx",
+        "body": "src/fx/index.js Subscribes to weapon/bullet/explosion events."
+    },
+    {
+        "title": "Audio",
+        "summary": "Synthesizes shots, impacts, and hurt cues from the same events.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-audio",
+        "body": "src/audio/index.js Event listeners drive Web Audio voices."
+    },
+    {
+        "title": "UI HUD",
+        "summary": "Shows hitmarkers, damage indicators, ammo, and killfeed; filters player-targeted damage:dealt.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-ui",
+        "body": "src/ui/index.js HUD event filters and widget updates."
+    },
+    {
+        "title": "Weapons → Physics (weapon:fire / ballistics)",
+        "summary": "Weapons emit weapon:fire and ask physics/ballistics to resolve hits; physics owns impact authority.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-weapons-emits-physics",
+        "body": "weapons/index.js emit weapon:fire; physics fireBullet src/weapons/index.js Emits weapon:fire with origin/dir/seed."
+    },
+    {
+        "title": "Physics → Target (player/AI) (damage:dealt)",
+        "summary": "Physics emits damage:dealt; the target listener applies health — emitters do not also subtract.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-physics-emits-target",
+        "body": "physics/index.js damage:dealt emit; player listens src/physics/index.js Emits damage:dealt after a damaging impact."
+    },
+    {
+        "title": "Weapons → FX (weapon:fire)",
+        "summary": "FX listens for weapon:fire (and related events) to spawn muzzle flash and shells.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-weapons-emits-fx",
+        "body": "fx/index.js event subscriptions src/fx/index.js Subscribes to weapon:fire."
+    },
+    {
+        "title": "Physics → FX (bullet:impact)",
+        "summary": "Impact events carry surface/normal/point so FX can place decals and particles.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-physics-emits-fx",
+        "body": "physics bullet:impact emit src/physics/index.js Emits bullet:impact on entry/exit."
+    },
+    {
+        "title": "Weapons → Audio (weapon:fire)",
+        "summary": "Audio synthesizes shots from weapon:fire after the AudioContext is unlocked by a user gesture.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-events-to-audio",
+        "body": "audio/index.js listeners list src/audio/index.js Listens for weapon:fire and related events."
+    },
+    {
+        "title": "Target (player/AI) → UI HUD (damage:taken)",
+        "summary": "Player health emits damage:taken which UI uses for hurt indicators; UI also filters damage:dealt for hitmarkers.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-target-to-ui",
+        "body": "player/health.js emit; ui/index.js handlers src/ui/index.js Handles damage:taken and filtered damage:dealt."
+    },
+    {
+        "title": "Boot and frame sequencing",
+        "summary": "From index.html through Engine init and prewarm into the per-frame fixed-step loop that ends in render.",
+        "type": "diagram",
+        "url": "../diagrams/index.html#content-load-flow",
+        "body": "What am I looking at? The left to right path is boot . The lower loop is one frame after engine.start . Why it matters Every subsystem edit hangs off this sequence. If init order, prewarm, or the fixed step loop changes, capture determinism and hitch behaviour change with it. What is uncertain Timing numbers in README are developer reported; this diagram only claims the control flow present in source."
+    },
+    {
+        "title": "index.html",
+        "summary": "Provides the WebGL canvas, UI mount, and module entry script.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-entry-html",
+        "body": "index.html Loads src/main.js as the browser entry."
+    },
+    {
+        "title": "main.js composition root",
+        "summary": "Builds config, constructs Engine, registers eleven subsystems, awaits init, prewarms, starts.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-main-js",
+        "body": "src/main.js Wires systems and boot handshake including __READY__."
+    },
+    {
+        "title": "Registry",
+        "summary": "Topologically sorts static deps and stores subsystem instances for ctx.get.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-registry",
+        "body": "src/core/registry.js Implements add/resolve/get and the EventBus."
+    },
+    {
+        "title": "Engine",
+        "summary": "Owns shared context and sequences input, fixedUpdate, update, lateUpdate, render.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-engine",
+        "body": "src/core/engine.js Implements init/start/step frame order."
+    },
+    {
+        "title": "Shader prewarm",
+        "summary": "Compiles WebGL permutations before gameplay to avoid multi-second hitches.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-prewarm",
+        "body": "src/core/prewarm.js Orchestrates compileAsync and subsystem prewarmMaterials hooks."
+    },
+    {
+        "title": "RenderSystem",
+        "summary": "Draws the HDR frame graph at the end of each step.",
+        "type": "diagram node",
+        "url": "../diagrams/index.html#node-render",
+        "body": "src/render/index.js Owns WebGLRenderer and render()."
+    },
+    {
+        "title": "index.html → main.js composition root (loads module)",
+        "summary": "The HTML script tag loads src/main.js as an ES module, starting composition.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-html-to-main",
+        "body": "index.html script type=module src=/src/main.js index.html Declares the module script src."
+    },
+    {
+        "title": "main.js composition root → Engine (new Engine)",
+        "summary": "main.js constructs Engine with the canvas and config, then adds subsystem classes.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-main-to-engine",
+        "body": "src/main.js constructs Engine and registers systems src/main.js Calls new Engine and engine.add(...)."
+    },
+    {
+        "title": "Engine → Registry (resolve deps)",
+        "summary": "Engine.init asks Registry.resolve to topo-sort subsystems before awaiting each init.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-engine-to-registry",
+        "body": "engine.js init uses registry.resolve() src/core/engine.js init() calls this.registry.resolve()."
+    },
+    {
+        "title": "main.js composition root → Shader prewarm (await prewarm)",
+        "summary": "After init, main.js awaits prewarm(engine) unless ?prewarm=0.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-main-to-prewarm",
+        "body": "src/main.js prewarm call src/main.js Invokes prewarm after engine.init."
+    },
+    {
+        "title": "Engine → RenderSystem (render each frame)",
+        "summary": "Engine.step ends by calling renderSystem.render(ctx) after lateUpdate.",
+        "type": "diagram connection",
+        "url": "../diagrams/index.html#edge-engine-to-render",
+        "body": "engine.js step() render call src/core/engine.js step() peeks render and calls render()."
+    },
+    {
+        "title": "Agent maintenance loop",
+        "summary": "How an agent should keep this repository's VibeKB model honest after code changes — detect drift, update records, validate, regenerate /docs.",
+        "type": "diagram",
+        "url": "../diagrams/index.html#self-maintenance-loop",
+        "body": "What am I looking at? The maintenance loop for the understanding layer of this repo not the FPS frame loop . Why it matters The game code can change without this model noticing. Agents must re check provenance, update affected functionality, validate, and regenerate /docs . What is uncertain This diagram is intentionally picture only no topology — it documents process, not a runtime call graph."
+    },
+    {
+        "title": "Damage is applied by the target listener",
+        "summary": "Emitters send damage:dealt; the target applies health changes and may emit damage:taken — never both sides subtract.",
+        "type": "decision",
+        "url": "../why/decisions/damage-applied-by-target.html",
+        "body": "Context Double application bugs are easy when AI, physics, and UI all see the same hit. Decision Canonical rule in ARCHITECTURE.md: damage is applied by the target's listener. UI must filter player targeted damage:dealt before hitmarkers."
+    },
+    {
+        "title": "Subsystem directory ownership and no cross-imports",
+        "summary": "Each subsystem owns one directory and must be reached only via ctx.get — never by import — so parallel agents cannot clobber each other.",
+        "type": "decision",
+        "url": "../why/decisions/subsystem-ownership-contract.html",
+        "body": "Context The repository was built by many agents in parallel. Without isolation, edits collide. Decision Own your directory; fetch peers at runtime with ctx.get id ; declare static deps . Consequences Dependency graph is explicit. Accidental tight coupling shows up as missing deps or event protocol changes instead of silent import graphs."
+    },
+    {
+        "title": "No Math.random in gameplay or visuals",
+        "summary": "Use ctx.rng or a fork so capture baselines can be bit-identical.",
+        "type": "constraint",
+        "url": "../why/constraints/deterministic-rng-only.html",
+        "body": "Source ARCHITECTURE.md hard rule 4. Engine seeds RNG from a fixed constant when config.deterministic is true capture mode ; otherwise seeds from Math.random once at construction."
+    },
+    {
+        "title": "No cross-subsystem module imports",
+        "summary": "Subsystems must not import each other's modules; runtime lookup only.",
+        "type": "constraint",
+        "url": "../why/constraints/no-cross-subsystem-imports.html",
+        "body": "Source ARCHITECTURE.md hard rule 2. Consequences Keeps ownership enforceable and init order honest via static deps ."
+    },
+    {
+        "title": "Runtime dependency is three only",
+        "summary": "No new npm runtime deps; no CDN art/audio/models — the game must run offline from code.",
+        "type": "constraint",
+        "url": "../why/constraints/three-only-dependency.html",
+        "body": "Source ARCHITECTURE.md hard rule 3. DevDependencies vite, playwright, pngjs are tooling only."
+    },
+    {
+        "title": "Deterministic capture may skip or reduce the AI garrison",
+        "summary": "AiSystem exposes forcePopulate because capture/deterministic runs do not always spawn the full enemy set.",
+        "type": "assumption",
+        "url": "../why/assumptions/ai-garrison-in-capture-mode.html",
+        "body": "Basis forcePopulate flag and comments in src/ai/index.js about deterministic capture runs."
+    },
+    {
+        "title": "Procedural materials have a visual ceiling vs photographed PBR",
+        "summary": "Close-range surfaces will keep reading as synthetic noise without photographed detail or different authoring.",
+        "type": "assumption",
+        "url": "../why/assumptions/procedural-art-ceiling.html",
+        "body": "Basis README honest assessment and critic rounds. Not independently re scored in this VibeKB session."
+    },
+    {
+        "title": "FX must self-warm after light count settles",
+        "summary": "Calling fx.prewarmMaterials from core prewarm compiles the wrong permutation and can reintroduce first-shot hitches.",
+        "type": "warning",
+        "url": "../why/warnings/fx-self-warms-after-light-count.html",
+        "body": "Landmine Do not move FX into the core prewarm hook list. Measured: 12 programs / ~150 ms on the first trigger pull if warmed too early. Safe next action Keep SELF WARMING exclusion; if changing light settle timing, re verify first shot program counts."
+    },
+    {
+        "title": "Changing visible point-light count recompiles shaders",
+        "summary": "Three bakes visible point-light count into program keys — culling with visible=false causes multi-hundred-ms hitches.",
+        "type": "warning",
+        "url": "../why/warnings/point-light-count-recompiles-shaders.html",
+        "body": "Landmine Any new distance culled point light must keep the visible count constant intensity fade or ballast slots . Safe next action When adding lights, extend stabiliseLightCount budget or fade intensity like FX; profile program counts during lamp transitions."
+    },
+    {
+        "title": "Visual quality still below modern CoD",
+        "summary": "Adversarial critics peaked around 5/10; hands, materials, characters, GI, and frame rate remain weak — do not claim AAA parity.",
+        "type": "warning",
+        "url": "../why/warnings/quality-bar-still-below-cod.html",
+        "body": "Landmine Prompts that demand \"utterly perfect CoD parity\" without measurement will thrash the codebase. Prefer targeted shot improvements with baseline gates."
+    },
+    {
+        "title": "Viewmodel light rig is ~20× over-bright vs the world",
+        "summary": "Separate view lighting fixes clipping but forces crushed weapon albedos and caps material richness on the gun.",
+        "type": "warning",
+        "url": "../why/warnings/viewmodel-light-rig-overbright.html",
+        "body": "Landmine Raising weapon albedo \"to look textured\" without fixing the rig will blow highlights. Lowering view lights without retuning materials will make guns too dark. Safe next action Measure view vs world irradiance with a known albedo probe; retune viewKeyScale / fill bands and materials together; re run baseline+imagediff on weapon/ADS shots."
+    },
+    {
+        "title": "Median frame time hid multi-second shader compile stalls",
+        "summary": "Static-camera benches reported high FPS while real Retina gameplay hit 728–1236 ms frames from lazy WebGL program compiles.",
+        "type": "discovery",
+        "url": "../why/discoveries/median-fps-hides-shader-stalls.html",
+        "body": "Evidence README performance section and comments in src/core/prewarm.js . Led to mandatory pre warm and hitch aware profiling."
+    },
+    {
+        "title": "Shared-page shotset leaks make imagediff unusable",
+        "summary": "Reusing one page across 11 shots leaked particles/decals/exposure — baseline.mjs isolates pages for bit-identical captures.",
+        "type": "discovery",
+        "url": "../why/discoveries/shotset-was-not-reproducible.html",
+        "body": "Evidence README tooling section. Use baseline for gates; shotset only for fast critic review."
+    },
+    {
+        "title": "index.html",
+        "summary": "Canvas/UI shell and module entry to src/main.js.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/main.js",
+        "summary": "Composition root: config, subsystem registration, prewarm, ready handshake.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/core/engine.js",
+        "summary": "Frame loop, shared scenes/cameras/time/rng/events/input context.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/core/registry.js",
+        "summary": "Subsystem registry + EventBus — the isolation mechanism.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/core/config.js",
+        "summary": "Quality presets, physics Hz, unit constants.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/core/input.js",
+        "summary": "Pointer lock and action map.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/core/prewarm.js",
+        "summary": "Shader pre-warm orchestration and pixel-neutrality constraints.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/core/rng.js",
+        "summary": "Deterministic RNG used instead of Math.random in gameplay/visuals.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "ARCHITECTURE.md",
+        "summary": "Multi-agent contract: ownership, events, surfaces, render integration rules.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/render/index.js",
+        "summary": "HDR pipeline owner, light budget, viewmodel pass, public render API.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/render/csm.js",
+        "summary": "Cascaded shadow maps implementation.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/materials/index.js",
+        "summary": "Procedural material system entry / library access.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/sky/index.js",
+        "summary": "Atmosphere, env map, volumetrics entry.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/world/index.js",
+        "summary": "Level build, practical lights, light-count stabilisation, collision registration.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/physics/index.js",
+        "summary": "Physics public API: BVH, characters, bullets, ragdolls, events.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/physics/bvh.js",
+        "summary": "Binned-SAH static world BVH.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/player/index.js",
+        "summary": "Player facade: movement, camera, health, events.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/player/movement.js",
+        "summary": "Movement state machine at 120 Hz.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/weapons/index.js",
+        "summary": "Weapons facade: fire/reload/ADS/swap + events.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/weapons/materials.js",
+        "summary": "Weapon/hand materials including albedo crush for view light mismatch.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/weapons/ballistics.js",
+        "summary": "Travelling projectiles + tracer events.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/fx/index.js",
+        "summary": "FX event wiring, budgets, deferred self-prewarm.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/ai/index.js",
+        "summary": "AI system: soldiers, nav, squads, combat events.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/ai/nav.js",
+        "summary": "Nav grid + cover extraction from BVH.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/ui/index.js",
+        "summary": "HUD/menu orchestration and event filters.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/audio/index.js",
+        "summary": "Web Audio synthesis graph and event listeners.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "src/dev/shots.js",
+        "summary": "Named camera/pose shots and lockstep pump API for capture.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "tools/capture.mjs",
+        "summary": "Single-shot Playwright capture entry.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "tools/baseline.mjs",
+        "summary": "Isolated reproducible multi-shot baseline generator.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "tools/imagediff.mjs",
+        "summary": "Per-pixel regression gate.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "tools/profile.mjs",
+        "summary": "Gameplay frame-time distribution + hitch attribution.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "vite.config.js",
+        "summary": "Dev server host/port/HMR flags required by the harness.",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "package.json",
+        "summary": "Scripts and dependencies (three + vite/playwright/pngjs).",
+        "type": "file",
+        "url": "../files/index.html",
+        "body": ""
+    },
+    {
+        "title": "Mental model",
+        "summary": "An Engine sequences eleven isolated subsystems that communicate only through a shared context and a small event bus; art and audio are code; tooling proves visual changes.",
+        "type": "architecture",
+        "url": "../how-it-works/index.html",
+        "body": "One paragraph Think of OVERWATCH as a mini game engine in the browser : Engine owns time, input, scenes, and the frame graph order; each of the eleven subsystems owns one directory and is reached only via ctx.get id . Gameplay truth for hits lives in physics ; weapons/AI emit intents ; FX/audio/UI present . There is no asset pipeline and no backend — boot synthesizes the world, then the capture harness can freeze time to compare pixels."
+    },
+    {
+        "title": "Major components",
+        "summary": "Eleven gameplay subsystems plus core (engine/registry/input/rng/config/prewarm) and a Node/Playwright tooling harness.",
+        "type": "architecture",
+        "url": "../how-it-works/index.html",
+        "body": "Core Component Path Role Entry index.html , src/main.js Composition root Engine src/core/engine.js Frame loop + shared context Registry / events src/core/registry.js Dep sort + EventBus Config / input / rng / prewarm src/core/ .js Cross cutting services Gameplay subsystems render · materials · sky · world · physics · player · weapons · fx · ai · ui · audio Each exports a class with static id / static deps from src/<id /index.js . Tooling tools/ .mjs — Vite + Playwright capture, baseline isolation, imagediff gate, profiling, playtest."
+    },
+    {
+        "title": "Runtime flow",
+        "summary": "There is no HTTP request cycle — a boot path and a per-frame path, plus an optional capture handshake.",
+        "type": "architecture",
+        "url": "../how-it-works/index.html",
+        "body": "Boot path Browser → index.html → src/main.js → Engine.init topo sorted subsystem init → optional prewarm → engine.start → READY for harness. Frame path rAF / step → input → fixed physics steps → update → lateUpdate → render.render → input end. Combat signal path weapons/AI weapon:fire → ballistics/physics bullet:impact + damage:dealt → target applies damage → damage:taken → UI/audio/FX present."
+    },
+    {
+        "title": "Data flow",
+        "summary": "Almost all runtime state is in-memory on the Engine context; subsystems publish via getters and the EventBus; no network APIs in gameplay.",
+        "type": "data & storage",
+        "url": "../data/index.html",
+        "body": "In memory state ctx.time , ctx.input , ctx.rng , ctx.config World meshes / lights in ctx.scene and ctx.viewScene Physics BVH, characters, bodies, ragdolls Weapon ammo/ADS state, player health/movement, AI agents Events canonical Documented in ARCHITECTURE.md : weapon: , bullet: , damage: , actor:death , player: , explosion , resize . Not present No gameplay fetch , WebSocket, or backend. Tooling talks to a local Vite server only."
+    },
+    {
+        "title": "Storage",
+        "summary": "No application database or account storage — persistence is limited to git-tracked source, ignored capture PNG output, and browser memory for the live session.",
+        "type": "data & storage",
+        "url": "../data/index.html",
+        "body": "Persistence mechanisms Store What Notes Git repository Source of truth for code/model Application behavior shots/ gitignored Capture PNGs Regenerated via tools; can be huge dist/ gitignored Vite production build npm run build Browser RAM / GPU Live game state Lost on refresh Web Audio graph Runtime audio nodes Requires user gesture Explicitly absent localStorage / sessionStorage / indexedDB / cookies for game state — not used in src/ gameplay paths source search ."
+    },
+    {
+        "title": "Deployment & local run",
+        "summary": "Local Vite dev server on 127.0.0.1:5173; production static build via vite build; no cloud backend. VibeKB static understanding site publishes separately from /docs.",
+        "type": "architecture",
+        "url": "../how-it-works/index.html",
+        "body": "Run the game Capture Requires Playwright browsers. Vite must bind IPv4 vite.config.js . VibeKB static guide Generated to repository root /docs for GitHub Pages Deploy from branch → /docs . Independent of the game build."
+    },
+    {
+        "title": "Current AI work",
+        "summary": "Completed first VibeKB install and source-traced model for Claude of Duty; generating static /docs snapshot for GitHub Pages.",
+        "type": "current work",
+        "url": "../current-work/index.html",
+        "body": "Plan 1. Install via official vibekb install done . 2. Populate functionality first model from src/ and tools done . 3. Validate with vibekb check + topology tests. 4. Generate /docs via VIBEKB DOCS OUT ."
+    },
+    {
+        "title": "Current handoff",
+        "summary": "VibeKB model for Claude of Duty is populated from source at d9b237b. Next agent should fix the viewmodel lighting mismatch or re-verify capture baselines — not refactor subsystems.",
+        "type": "handoff",
+        "url": "../handoff/index.html",
+        "body": "Current state Game is a Three.js r180 browser FPS with 11 isolated subsystems and procedural art/audio. VibeKB installed under .vibekb/ with Cursor adapter .cursor/rules/vibekb.mdc . Model records functionality, systems, files, warnings, and two explainable diagrams. Static guide intended at /docs for GitHub Pages. Completed Official VibeKB 0.2.0 install + model population from source. Landmines documented: viewmodel over bright rig, point light permutation stalls, FX self warm ordering. Verification Source traced only in this session no gameplay runtime, no Playwright captures executed here . Treat performance numbers and critic scores as reported by developer via README unless re measured. Exact next recommended action Retune the viewmodel light rig and weapon materials together src/rend"
+    }
+]

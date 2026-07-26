@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview · Claude of Duty (OVERWATCH) — VibeKB</title>
+    <meta name="description" content="A living explanation of what Claude of Duty (OVERWATCH) currently does, how it works, what AI is changing, and why.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Web fonts are a progressive enhancement only. The stylesheet ships a
+         full system-font fallback stack, so the guide renders correctly with no
+         external CDN — required for offline and locked-down static hosting. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/guide.css">
+</head>
+<body data-mode="static">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="index.html">
+                <span class="brand__mark">VibeKB</span>
+                <span class="brand__project">Claude of Duty (OVERWATCH)</span>
+            </a>
+            <form class="site-search" role="search" action="search/index.html">
+                <label class="visually-hidden" for="site-search-input">Search guide</label>
+                <input id="site-search-input" name="q" type="search" placeholder="Search guide…" autocomplete="off">
+            </form>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="guide-sidebar"
+                hidden
+            >Menu</button>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <aside class="sidebar" id="guide-sidebar" aria-label="Guide navigation">
+        <nav class="sidebar-nav" aria-label="Guide sections">
+            <p class="sidebar-nav__label" id="nav-primary-label">Primary</p>
+            <ul class="sidebar-nav__list" aria-labelledby="nav-primary-label">
+                                                        <li>
+                        <a href="index.html" aria-current="page">
+                            Overview                        </a>
+                    </li>
+                                                        <li>
+                        <a href="functionality/index.html">
+                            Functionality                        </a>
+                    </li>
+                                                        <li>
+                        <a href="how-it-works/index.html">
+                            Architecture                        </a>
+                    </li>
+                                                        <li>
+                        <a href="diagrams/index.html">
+                            Diagrams                        </a>
+                    </li>
+                                                        <li>
+                        <a href="current-work/index.html">
+                            Current work                        </a>
+                    </li>
+                            </ul>
+
+                            <p class="sidebar-nav__label" id="nav-explore-label">Explore</p>
+                <ul class="sidebar-nav__list sidebar-nav__list--secondary" aria-labelledby="nav-explore-label">
+                                                                    <li>
+                            <a href="data/index.html">
+                                Data &amp; storage                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="files/index.html">
+                                Files that matter                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="changes/index.html">
+                                Changes                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="why/index.html">
+                                Decisions &amp; rationale                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="handoff/index.html">
+                                AI handoff                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="reference/index.html">
+                                Reference                            </a>
+                        </li>
+                                    </ul>
+                    </nav>
+    </aside>
+
+    <div class="app-main">
+                    <p class="generated-notice" role="note">
+                Generated output — this is a static snapshot rendered from <code>.vibekb/</code>. The
+                <code>.vibekb/</code> content is the source of truth. See <a href="reference/index.html">Reference</a> for provenance.
+            </p>
+                
+        <main id="main" class="wrap">
+            <article class="view view-overview">
+
+    <section class="fmap" data-fmap aria-labelledby="fmap-h">
+    <header class="fmap__intro reading-column">
+        <p class="eyebrow">Functionality map</p>
+        <h1 id="fmap-h">Claude of Duty (OVERWATCH)</h1>
+                    <p class="lede">A browser first-person shooter with a custom engine of 11 subsystems, where every texture, mesh, animation, and sound is generated procedurally at load time.</p>
+                <p class="fmap__lead-note text-soft">A live map of what this software actually does — start here, then open any capability for its documentation.</p>
+    </header>
+
+            <aside class="fmap-context" aria-label="Current AI work in context">
+            <span class="fmap-context__pulse" aria-hidden="true"></span>
+            <p class="fmap-context__body">
+                <span class="fmap-context__label">Current context</span>
+                <strong>Current AI work</strong>
+                — highlighted on the map below.
+            </p>
+        </aside>
+    
+    <ul class="fmap-stats wide-section" aria-label="Repository at a glance">
+                    <li class="fmap-stat">
+                <a class="fmap-stat__link" href="functionality/index.html">
+                    <span class="fmap-stat__value">34</span>
+                    <span class="fmap-stat__label">Functionalities</span>
+                </a>
+            </li>
+                    <li class="fmap-stat">
+                <a class="fmap-stat__link" href="functionality/index.html">
+                    <span class="fmap-stat__value">10</span>
+                    <span class="fmap-stat__label">Functional areas</span>
+                </a>
+            </li>
+                    <li class="fmap-stat">
+                <a class="fmap-stat__link" href="how-it-works/index.html">
+                    <span class="fmap-stat__value">6</span>
+                    <span class="fmap-stat__label">Systems</span>
+                </a>
+            </li>
+                    <li class="fmap-stat">
+                <a class="fmap-stat__link" href="files/index.html">
+                    <span class="fmap-stat__value">33</span>
+                    <span class="fmap-stat__label">Key files</span>
+                </a>
+            </li>
+                    <li class="fmap-stat">
+                <a class="fmap-stat__link" href="functionality/index.html">
+                    <span class="fmap-stat__value">54</span>
+                    <span class="fmap-stat__label">Relationships</span>
+                </a>
+            </li>
+                    <li class="fmap-stat">
+                <a class="fmap-stat__link" href="diagrams/index.html">
+                    <span class="fmap-stat__value">3</span>
+                    <span class="fmap-stat__label">Diagrams</span>
+                </a>
+            </li>
+            </ul>
+
+    <div class="fmap__frame wide-section">
+        <p class="fmap__hint" data-fmap-hint hidden>
+            <span>Drag to pan · scroll to zoom</span>
+            <span>Click a capability to expand · double-click to open its docs</span>
+        </p>
+
+        <!-- The interactive canvas is created here by guide.js on capable
+             screens. It starts empty and hidden so no-JS and small screens see
+             the accessible fallback instead. -->
+        <div class="fmap-stage" data-fmap-stage hidden aria-hidden="true"></div>
+
+        <!-- Accessible fallback + mobile experience: areas as expandable cards
+             that link straight into the documentation. Always in the DOM. -->
+        <div class="fmap-fallback" data-fmap-fallback>
+            <p class="fmap-fallback__intro text-soft">This map has 10 major capabilities. Expand one to see what it includes, then open any item for its documentation.</p>
+            <ol class="fmap-area-list">
+                                    <li class="fmap-area-card is-current" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Boot &amp; engine</span>
+                                                                            <span class="fmap-tag fmap-tag--current">In context</span>
+                                                                        <span class="fmap-area-card__count">6</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">How the game starts, registers subsystems, steps the frame loop, handles input, and pre-warms shaders.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node is-current">
+                                        <a class="fmap-node__link" href="functionality/boot-game.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Boot the game                                            </span>
+                                                                                            <span class="fmap-node__summary">Loads index.html, creates the Engine with canvas/config, awaits subsystem init, optionally prewarms, then starts the frame loop \u2014 or shows a full-screen boot failure.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">4 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/register-subsystems.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Register and resolve subsystems                                            </span>
+                                                                                            <span class="fmap-node__summary">Each gameplay domain is a class with static id/deps; the Registry topo-sorts them and exposes runtime lookup via ctx.get without cross-imports.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">4 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/run-frame-loop.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Run the fixed-timestep frame loop                                            </span>
+                                                                                            <span class="fmap-node__summary">Each animation frame begins input, steps physics at 120 Hz with a spiral-of-death cap, runs update/lateUpdate, then asks render to draw.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/handle-pointer-input.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Handle pointer lock and controls                                            </span>
+                                                                                            <span class="fmap-node__summary">Binds keyboard/mouse to named actions, requests pointer lock on click, and exposes per-frame pressed/held/axis state to subsystems.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node is-current">
+                                        <a class="fmap-node__link" href="functionality/prewarm-shaders.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Pre-warm shader programs before play                                            </span>
+                                                                                            <span class="fmap-node__summary">Compiles WebGL program permutations during boot so gameplay does not hitch on first draw; intended to be pixel-neutral versus the baseline gate.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/select-quality-preset.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Select a quality preset                                            </span>
+                                                                                            <span class="fmap-node__summary">Maps low/medium/high/ultra presets to render-scale, shadows, TAA/GTAO/SSR/volumetrics, and particle/decal budgets that every subsystem must respect.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-boot-engine">View the Boot &amp; engine area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Player control</span>
+                                                                        <span class="fmap-area-card__count">3</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Movement state machine, camera feel, and player health.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/move-player.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Move the player character                                            </span>
+                                                                                            <span class="fmap-node__summary">A 120 Hz interruptible movement state machine drives stand/crouch/prone/sprint/tactical-sprint/slide/jump/fall/mantle/vault plus lean, colliding through the physics capsule controller.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/feel-camera.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Apply first-person camera feel                                            </span>
+                                                                                            <span class="fmap-node__summary">Springs and camera rig produce recoil/land/ADS-responsive view bob and feel on top of the player capsule eye position.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/track-player-health.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Track player health and damage                                            </span>
+                                                                                            <span class="fmap-node__summary">Applies incoming damage:dealt aimed at the local player, regenerates, emits damage:taken, and drives a low-health render pass.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-player">View the Player control area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Weapons &amp; combat</span>
+                                                                        <span class="fmap-area-card__count">5</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Procedural weapons, ADS, fire, reload, and travelling ballistics.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/build-procedural-weapons.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Build procedural weapon viewmodels                                            </span>
+                                                                                            <span class="fmap-node__summary">Assembles rifle, SMG, and pistol from dimensioned hard-surface parts plus gloved hands, with no external mesh or texture files.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/fire-weapon.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Fire the current weapon                                            </span>
+                                                                                            <span class="fmap-node__summary">On fire input, respects fire mode and RPM, emits weapon:fire / weapon:shell, drives recoil and ballistics, and notifies FX/audio/UI through the event bus.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/aim-down-sights.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Aim down sights                                            </span>
+                                                                                            <span class="fmap-node__summary">Blends the viewmodel and FOV into an ADS pose, scales sensitivity, and can engage the render ADS depth-of-field path while sights are up.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/reload-weapon.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Reload the current weapon                                            </span>
+                                                                                            <span class="fmap-node__summary">Plays a phased reload clip, emits weapon:reload phase events, and restocks the magazine from reserve when the clip completes.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/simulate-ballistics.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Simulate travelling ballistics                                            </span>
+                                                                                            <span class="fmap-node__summary">Spawns projectiles with travel time, gravity, and drag; physics performs multi-layer penetration and emits bullet:impact / damage:dealt.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-combat">View the Weapons &amp; combat area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Physics</span>
+                                                                        <span class="fmap-area-card__count">4</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Custom BVH, capsule controller, penetration, rigid bodies, and ragdolls.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/build-static-bvh.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Build the static world BVH                                            </span>
+                                                                                            <span class="fmap-node__summary">Builds a binned-SAH BVH over the level triangle soup so raycasts and capsule sweeps are fast and deterministic.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/control-character-capsule.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Control character capsules                                            </span>
+                                                                                            <span class="fmap-node__summary">Provides swept-capsule character controllers with step/slope handling used by the player (and available to AI).</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/penetrate-surfaces.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Penetrate multi-layer surfaces                                            </span>
+                                                                                            <span class="fmap-node__summary">Bullet queries continue through materials with penetration budgets, tagging each impact with surface type for FX and audio.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/simulate-ragdolls.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Simulate ragdoll deaths                                            </span>
+                                                                                            <span class="fmap-node__summary">Creates PBD ragdolls (optionally from a skinned skeleton) on actor death and steps them with the impulse rigid-body world.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-physics">View the Physics area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">World &amp; level</span>
+                                                                        <span class="fmap-area-card__count">2</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Market-street geometry, props, collision registration, and practical lights.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/build-market-street.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Build the market-street world                                            </span>
+                                                                                            <span class="fmap-node__summary">Procedurally assembles an enterable ~120\u00d7120 m market street from a modular building kit, interiors, ground, and instanced props, then registers collision.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/stabilise-point-lights.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Keep visible point-light count stable                                            </span>
+                                                                                            <span class="fmap-node__summary">Parks ballast lights and/or zeros intensity without toggling visibility so Three.js does not recompile every lit material when lamps cull.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-world">View the World &amp; level area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card is-current" data-status="partial">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="partial" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Rendering pipeline</span>
+                                                                            <span class="fmap-tag fmap-tag--current">In context</span>
+                                                                        <span class="fmap-area-card__count">4</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">HDR frame graph, shadows, post stack, and separate viewmodel lighting.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node is-current">
+                                        <a class="fmap-node__link" href="functionality/render-hdr-frame.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Render an HDR frame                                            </span>
+                                                                                            <span class="fmap-node__summary">Owns WebGLRenderer and the frame graph: prepass, shadows, forward/world, viewmodel, TAA, motion blur, bloom, exposure, and AgX composite.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/cast-cascaded-shadows.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Cast cascaded shadow maps                                            </span>
+                                                                                            <span class="fmap-node__summary">Renders CSM into a sampler2DArray with texel snapping and PCSS-style contact hardening for the sun key light.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/composite-post-effects.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Composite post-processing                                            </span>
+                                                                                            <span class="fmap-node__summary">Applies GTAO, TAA with YCoCg variance clipping, motion blur, bloom pyramid, EV100 metering, grade LUT, and AgX tonemap per quality flags.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node is-current">
+                                        <a class="fmap-node__link" href="functionality/light-viewmodel.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="partial" aria-hidden="true"></span>
+                                                Light the viewmodel separately                                            </span>
+                                                                                            <span class="fmap-node__summary">Draws hands/weapon in viewScene with a dedicated light rig and cleared depth so the gun never clips world geometry — at the cost of large irradiance mismatch vs the world.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Partially implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-rendering">View the Rendering pipeline area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Materials &amp; sky</span>
+                                                                        <span class="fmap-area-card__count">2</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">GPU procedural surfaces and physical atmosphere / IBL.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/forge-procedural-materials.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Forge procedural PBR materials                                            </span>
+                                                                                            <span class="fmap-node__summary">GPU texture forge generates tiling PBR sets (concrete, brick, metal, wood, fabric, \u2026) with noise, Sobel normals, parallax, and triplanar helpers \u2014 no image files.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/render-physical-sky.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Render physical sky and fog                                            </span>
+                                                                                            <span class="fmap-node__summary">Builds atmospheric scattering, time-of-day celestial bodies, PMREM env maps, volumetric fog and light shafts for IBL and backdrop.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-look">View the Materials &amp; sky area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">FX, audio &amp; UI</span>
+                                                                        <span class="fmap-area-card__count">3</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Particles/decals, synthesized audio, and the DOM HUD.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/spawn-combat-fx.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Spawn combat FX                                            </span>
+                                                                                            <span class="fmap-node__summary">Listens for weapon/impact/explosion events and renders GPU particles, decals, tracers, muzzle flash, shells, and local lights within quality budgets.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/synthesize-audio.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Synthesize game audio                                            </span>
+                                                                                            <span class="fmap-node__summary">Builds a Web Audio graph after a user gesture and synthesizes weapons, foley, voice barks, ambience, HRTF spatialisation, convolution reverb, and occlusion \u2014 with zero audio files.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/render-hud.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Render the HUD and menus                                            </span>
+                                                                                            <span class="fmap-node__summary">Mounts a DOM/CSS HUD \u2014 crosshair, hitmarkers, damage indicators, health, ammo, compass, minimap, killfeed, prompts \u2014 and a pause menu tied to pointer-lock state.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-presentation">View the FX, audio &amp; UI area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Enemy AI</span>
+                                                                        <span class="fmap-area-card__count">2</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Soldiers, navmesh pathing, perception, cover, and combat behaviour.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/spawn-drive-ai.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Spawn and drive enemy AI                                            </span>
+                                                                                            <span class="fmap-node__summary">Builds skinned procedural soldiers with perception, state machines, weapons, hit zones, and squad behaviours, emitting combat events into the shared bus.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/navigate-ai.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Navigate AI on a nav grid                                            </span>
+                                                                                            <span class="fmap-node__summary">Extracts a walkability grid and cover points from the physics BVH, then rations A* / string-pulling path solves per frame.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-ai">View the Enemy AI area →</a>
+                            </p>
+                        </details>
+                    </li>
+                                    <li class="fmap-area-card is-current" data-status="implemented">
+                        <details class="fmap-area-card__details">
+                            <summary class="fmap-area-card__summary">
+                                <span class="fmap-area-card__head">
+                                    <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                    <span class="fmap-area-card__title">Capture &amp; QA tooling</span>
+                                                                            <span class="fmap-tag fmap-tag--current">In context</span>
+                                                                        <span class="fmap-area-card__count">3</span>
+                                </span>
+                                                                    <span class="fmap-area-card__desc">Deterministic screenshots, pixel gates, and gameplay profiling.</span>
+                                                            </summary>
+                            <ul class="fmap-node-list">
+                                                                    <li class="fmap-node is-current">
+                                        <a class="fmap-node__link" href="functionality/capture-deterministic-shots.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Capture deterministic screenshots                                            </span>
+                                                                                            <span class="fmap-node__summary">Playwright harness boots Vite, waits for window.__READY__, applies named shots from src/dev/shots.js, and writes PNGs \u2014 with a lockstep mode for reproducibility.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">4 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/gate-visual-regressions.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Gate visual regressions with imagediff                                            </span>
+                                                                                            <span class="fmap-node__summary">Per-pixel PNG comparison exits non-zero if any pixel moved — the enforcement mechanism for optimization-must-not-change-the-image.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">2 files</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                                    <li class="fmap-node">
+                                        <a class="fmap-node__link" href="functionality/profile-gameplay.html">
+                                            <span class="fmap-node__title">
+                                                <span class="fmap-dot" data-status="implemented" aria-hidden="true"></span>
+                                                Profile real gameplay performance                                            </span>
+                                                                                            <span class="fmap-node__summary">Runs a gameplay profiler at real device pixel ratio and reports frame-time distributions plus hitch attribution via per-frame WebGL program counts.</span>
+                                                                                        <span class="fmap-node__meta">
+                                                <span class="fmap-node__status">Implemented</span>
+                                                                                                    <span class="fmap-node__files">1 file</span>
+                                                                                                <span class="fmap-node__open">Open documentation →</span>
+                                            </span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                            <p class="fmap-area-card__more">
+                                <a class="text-link" href="functionality/index.html#grp-tooling">View the Capture &amp; QA tooling area →</a>
+                            </p>
+                        </details>
+                    </li>
+                            </ol>
+        </div>
+    </div>
+
+    <script type="application/json" data-fmap-model>{"app":{"name":"Claude of Duty (OVERWATCH)","outcome":"","summary":"A browser first-person shooter with a custom engine of 11 subsystems, where every texture, mesh, animation, and sound is generated procedurally at load time."},"areas":[{"id":"boot-engine","title":"Boot \u0026 engine","description":"How the game starts, registers subsystems, steps the frame loop, handles input, and pre-warms shaders.","count":6,"status":"implemented","statusCounts":{"implemented":6},"url":"functionality/index.html#grp-boot-engine","current":true,"children":[{"id":"boot-game","title":"Boot the game","summary":"Loads index.html, creates the Engine with canvas/config, awaits subsystem init, optionally prewarms, then starts the frame loop \\u2014 or shows a full-screen boot failure.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":4,"depCount":2,"url":"functionality/boot-game.html","current":true},{"id":"register-subsystems","title":"Register and resolve subsystems","summary":"Each gameplay domain is a class with static id/deps; the Registry topo-sorts them and exposes runtime lookup via ctx.get without cross-imports.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":4,"depCount":0,"url":"functionality/register-subsystems.html","current":false},{"id":"run-frame-loop","title":"Run the fixed-timestep frame loop","summary":"Each animation frame begins input, steps physics at 120 Hz with a spiral-of-death cap, runs update/lateUpdate, then asks render to draw.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":2,"depCount":2,"url":"functionality/run-frame-loop.html","current":false},{"id":"handle-pointer-input","title":"Handle pointer lock and controls","summary":"Binds keyboard/mouse to named actions, requests pointer lock on click, and exposes per-frame pressed/held/axis state to subsystems.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":0,"url":"functionality/handle-pointer-input.html","current":false},{"id":"prewarm-shaders","title":"Pre-warm shader programs before play","summary":"Compiles WebGL program permutations during boot so gameplay does not hitch on first draw; intended to be pixel-neutral versus the baseline gate.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":2,"depCount":3,"url":"functionality/prewarm-shaders.html","current":true},{"id":"select-quality-preset","title":"Select a quality preset","summary":"Maps low/medium/high/ultra presets to render-scale, shadows, TAA/GTAO/SSR/volumetrics, and particle/decal budgets that every subsystem must respect.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":1,"depCount":0,"url":"functionality/select-quality-preset.html","current":false}]},{"id":"player","title":"Player control","description":"Movement state machine, camera feel, and player health.","count":3,"status":"implemented","statusCounts":{"implemented":3},"url":"functionality/index.html#grp-player","current":false,"children":[{"id":"move-player","title":"Move the player character","summary":"A 120 Hz interruptible movement state machine drives stand/crouch/prone/sprint/tactical-sprint/slide/jump/fall/mantle/vault plus lean, colliding through the physics capsule controller.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":2,"depCount":3,"url":"functionality/move-player.html","current":false},{"id":"feel-camera","title":"Apply first-person camera feel","summary":"Springs and camera rig produce recoil/land/ADS-responsive view bob and feel on top of the player capsule eye position.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/feel-camera.html","current":false},{"id":"track-player-health","title":"Track player health and damage","summary":"Applies incoming damage:dealt aimed at the local player, regenerates, emits damage:taken, and drives a low-health render pass.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/track-player-health.html","current":false}]},{"id":"combat","title":"Weapons \u0026 combat","description":"Procedural weapons, ADS, fire, reload, and travelling ballistics.","count":5,"status":"implemented","statusCounts":{"implemented":5},"url":"functionality/index.html#grp-combat","current":false,"children":[{"id":"build-procedural-weapons","title":"Build procedural weapon viewmodels","summary":"Assembles rifle, SMG, and pistol from dimensioned hard-surface parts plus gloved hands, with no external mesh or texture files.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":2,"depCount":1,"url":"functionality/build-procedural-weapons.html","current":false},{"id":"fire-weapon","title":"Fire the current weapon","summary":"On fire input, respects fire mode and RPM, emits weapon:fire / weapon:shell, drives recoil and ballistics, and notifies FX/audio/UI through the event bus.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":3,"url":"functionality/fire-weapon.html","current":false},{"id":"aim-down-sights","title":"Aim down sights","summary":"Blends the viewmodel and FOV into an ADS pose, scales sensitivity, and can engage the render ADS depth-of-field path while sights are up.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":2,"url":"functionality/aim-down-sights.html","current":false},{"id":"reload-weapon","title":"Reload the current weapon","summary":"Plays a phased reload clip, emits weapon:reload phase events, and restocks the magazine from reserve when the clip completes.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/reload-weapon.html","current":false},{"id":"simulate-ballistics","title":"Simulate travelling ballistics","summary":"Spawns projectiles with travel time, gravity, and drag; physics performs multi-layer penetration and emits bullet:impact / damage:dealt.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":2,"url":"functionality/simulate-ballistics.html","current":false}]},{"id":"physics","title":"Physics","description":"Custom BVH, capsule controller, penetration, rigid bodies, and ragdolls.","count":4,"status":"implemented","statusCounts":{"implemented":4},"url":"functionality/index.html#grp-physics","current":false,"children":[{"id":"build-static-bvh","title":"Build the static world BVH","summary":"Builds a binned-SAH BVH over the level triangle soup so raycasts and capsule sweeps are fast and deterministic.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":2,"depCount":0,"url":"functionality/build-static-bvh.html","current":false},{"id":"control-character-capsule","title":"Control character capsules","summary":"Provides swept-capsule character controllers with step/slope handling used by the player (and available to AI).","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":1,"depCount":1,"url":"functionality/control-character-capsule.html","current":false},{"id":"penetrate-surfaces","title":"Penetrate multi-layer surfaces","summary":"Bullet queries continue through materials with penetration budgets, tagging each impact with surface type for FX and audio.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/penetrate-surfaces.html","current":false},{"id":"simulate-ragdolls","title":"Simulate ragdoll deaths","summary":"Creates PBD ragdolls (optionally from a skinned skeleton) on actor death and steps them with the impulse rigid-body world.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/simulate-ragdolls.html","current":false}]},{"id":"world","title":"World \u0026 level","description":"Market-street geometry, props, collision registration, and practical lights.","count":2,"status":"implemented","statusCounts":{"implemented":2},"url":"functionality/index.html#grp-world","current":false,"children":[{"id":"build-market-street","title":"Build the market-street world","summary":"Procedurally assembles an enterable ~120\\u00d7120 m market street from a modular building kit, interiors, ground, and instanced props, then registers collision.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":2,"url":"functionality/build-market-street.html","current":false},{"id":"stabilise-point-lights","title":"Keep visible point-light count stable","summary":"Parks ballast lights and/or zeros intensity without toggling visibility so Three.js does not recompile every lit material when lamps cull.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":2,"depCount":2,"url":"functionality/stabilise-point-lights.html","current":false}]},{"id":"rendering","title":"Rendering pipeline","description":"HDR frame graph, shadows, post stack, and separate viewmodel lighting.","count":4,"status":"partial","statusCounts":{"implemented":3,"partial":1},"url":"functionality/index.html#grp-rendering","current":true,"children":[{"id":"render-hdr-frame","title":"Render an HDR frame","summary":"Owns WebGLRenderer and the frame graph: prepass, shadows, forward/world, viewmodel, TAA, motion blur, bloom, exposure, and AgX composite.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":2,"url":"functionality/render-hdr-frame.html","current":true},{"id":"cast-cascaded-shadows","title":"Cast cascaded shadow maps","summary":"Renders CSM into a sampler2DArray with texel snapping and PCSS-style contact hardening for the sun key light.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":2,"depCount":1,"url":"functionality/cast-cascaded-shadows.html","current":false},{"id":"composite-post-effects","title":"Composite post-processing","summary":"Applies GTAO, TAA with YCoCg variance clipping, motion blur, bloom pyramid, EV100 metering, grade LUT, and AgX tonemap per quality flags.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":0,"depCount":1,"url":"functionality/composite-post-effects.html","current":false},{"id":"light-viewmodel","title":"Light the viewmodel separately","summary":"Draws hands/weapon in viewScene with a dedicated light rig and cleared depth so the gun never clips world geometry — at the cost of large irradiance mismatch vs the world.","status":"partial","statusLabel":"Partially implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":2,"depCount":2,"url":"functionality/light-viewmodel.html","current":true}]},{"id":"look","title":"Materials \u0026 sky","description":"GPU procedural surfaces and physical atmosphere / IBL.","count":2,"status":"implemented","statusCounts":{"implemented":2},"url":"functionality/index.html#grp-look","current":false,"children":[{"id":"forge-procedural-materials","title":"Forge procedural PBR materials","summary":"GPU texture forge generates tiling PBR sets (concrete, brick, metal, wood, fabric, \\u2026) with noise, Sobel normals, parallax, and triplanar helpers \\u2014 no image files.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/forge-procedural-materials.html","current":false},{"id":"render-physical-sky","title":"Render physical sky and fog","summary":"Builds atmospheric scattering, time-of-day celestial bodies, PMREM env maps, volumetric fog and light shafts for IBL and backdrop.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":2,"url":"functionality/render-physical-sky.html","current":false}]},{"id":"presentation","title":"FX, audio \u0026 UI","description":"Particles/decals, synthesized audio, and the DOM HUD.","count":3,"status":"implemented","statusCounts":{"implemented":3},"url":"functionality/index.html#grp-presentation","current":false,"children":[{"id":"spawn-combat-fx","title":"Spawn combat FX","summary":"Listens for weapon/impact/explosion events and renders GPU particles, decals, tracers, muzzle flash, shells, and local lights within quality budgets.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":4,"url":"functionality/spawn-combat-fx.html","current":false},{"id":"synthesize-audio","title":"Synthesize game audio","summary":"Builds a Web Audio graph after a user gesture and synthesizes weapons, foley, voice barks, ambience, HRTF spatialisation, convolution reverb, and occlusion \\u2014 with zero audio files.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":1,"url":"functionality/synthesize-audio.html","current":false},{"id":"render-hud","title":"Render the HUD and menus","summary":"Mounts a DOM/CSS HUD \\u2014 crosshair, hitmarkers, damage indicators, health, ammo, compass, minimap, killfeed, prompts \\u2014 and a pause menu tied to pointer-lock state.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":3,"url":"functionality/render-hud.html","current":false}]},{"id":"ai","title":"Enemy AI","description":"Soldiers, navmesh pathing, perception, cover, and combat behaviour.","count":2,"status":"implemented","statusCounts":{"implemented":2},"url":"functionality/index.html#grp-ai","current":false,"children":[{"id":"spawn-drive-ai","title":"Spawn and drive enemy AI","summary":"Builds skinned procedural soldiers with perception, state machines, weapons, hit zones, and squad behaviours, emitting combat events into the shared bus.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":true,"fileCount":1,"depCount":3,"url":"functionality/spawn-drive-ai.html","current":false},{"id":"navigate-ai","title":"Navigate AI on a nav grid","summary":"Extracts a walkability grid and cover points from the physics BVH, then rations A* / string-pulling path solves per frame.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":2,"depCount":2,"url":"functionality/navigate-ai.html","current":false}]},{"id":"tooling","title":"Capture \u0026 QA tooling","description":"Deterministic screenshots, pixel gates, and gameplay profiling.","count":3,"status":"implemented","statusCounts":{"implemented":3},"url":"functionality/index.html#grp-tooling","current":true,"children":[{"id":"capture-deterministic-shots","title":"Capture deterministic screenshots","summary":"Playwright harness boots Vite, waits for window.__READY__, applies named shots from src/dev/shots.js, and writes PNGs \\u2014 with a lockstep mode for reproducibility.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":4,"depCount":2,"url":"functionality/capture-deterministic-shots.html","current":true},{"id":"gate-visual-regressions","title":"Gate visual regressions with imagediff","summary":"Per-pixel PNG comparison exits non-zero if any pixel moved — the enforcement mechanism for optimization-must-not-change-the-image.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":2,"depCount":1,"url":"functionality/gate-visual-regressions.html","current":false},{"id":"profile-gameplay","title":"Profile real gameplay performance","summary":"Runs a gameplay profiler at real device pixel ratio and reports frame-time distributions plus hitch attribution via per-frame WebGL program counts.","status":"implemented","statusLabel":"Implemented","verification":"verified-from-source","verificationLabel":"Verified from source","userFacing":false,"fileCount":1,"depCount":1,"url":"functionality/profile-gameplay.html","current":false}]}],"stats":[{"key":"functionality","label":"Functionalities","value":34,"url":"functionality/index.html"},{"key":"areas","label":"Functional areas","value":10,"url":"functionality/index.html"},{"key":"systems","label":"Systems","value":6,"url":"how-it-works/index.html"},{"key":"files","label":"Key files","value":33,"url":"files/index.html"},{"key":"relationships","label":"Relationships","value":54,"url":"functionality/index.html"},{"key":"diagrams","label":"Diagrams","value":3,"url":"diagrams/index.html"}],"context":{"active":true,"label":"Current AI work","ids":["boot-game","render-hdr-frame","light-viewmodel","prewarm-shaders","capture-deterministic-shots"]}}</script>
+</section>
+
+    <aside class="source-notice reading-column" aria-label="Example source notice">
+        <p class="source-notice__title">Example snapshot: Claude of Duty (OVERWATCH)</p>
+        <p class="source-notice__hint">Derived from source · Reverify before editing functionality claims</p>
+        <details class="source-notice__details">
+            <summary>About this example source</summary>
+            <p>
+                Claude of Duty (OVERWATCH) is the real application VibeKB is explaining here — it is not bundled into
+                VibeKB. This model was derived read-only from the source
+                                and can go stale; re-verify against the source before changing any functionality claim.
+            </p>
+            <p><a class="text-link" href="reference/index.html">See Reference for content model details →</a></p>
+        </details>
+    </aside>
+
+    <section class="provenance wide-section" aria-labelledby="provenance-title"><h2 id="provenance-title" class="provenance__title">Provenance &amp; freshness</h2><p class="provenance__disclaimer">This guide is a generated snapshot of the repository at the source commit shown below. Later repository changes may not be reflected until VibeKB is updated and regenerated.</p><p class="provenance__note text-soft">This model is a snapshot of the recorded source commit. It does not update itself when the game code changes. Re-run analysis after meaningful subsystem edits.</p><dl class="provenance__grid"><div class="provenance__row"><dt>Generation mode</dt><dd>Static snapshot</dd></div><div class="provenance__row"><dt>Source repository</dt><dd><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty" rel="noopener noreferrer">https://github.com/cubixmeow-commits/VibeKB-claude-of-duty</a></dd></div><div class="provenance__row"><dt>Source branch</dt><dd>main</dd></div><div class="provenance__row"><dt>Source commit analyzed</dt><dd><code>d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25)</code></dd></div><div class="provenance__row"><dt>Analysis generated</dt><dd>2026-07-26 20:20 UTC</dd></div><div class="provenance__row"><dt>Verification scope</dt><dd>Source-traced analysis of src/, tools/, index.html, vite.config.js, package.json, ARCHITECTURE.md. No gameplay runtime execution in this session; verification is verified-from-source / inferred-from-source / not-verified. Capture and pixel-gate tooling was inspected from source only.</dd></div><div class="provenance__row"><dt>Last verified against source</dt><dd>2026-07-26</dd></div><div class="provenance__row"><dt>Generated by VibeKB commit</dt><dd><code>d9b237b</code> <span class="muted">(cursor/vibekb-integration-4fd0)</span></dd></div><div class="provenance__row"><dt>Updates automatically</dt><dd>No — regenerate to refresh</dd></div></dl></section>
+    <section class="content-section reading-column" aria-labelledby="ov-what">
+        <header class="section-intro">
+            <h2 id="ov-what">What this software does</h2>
+        </header>
+                    <p>A WebGL2 / Three.js r180 first-person shooter whose visual and gameplay systems are built entirely from code — no art assets, no audio files, one runtime dependency (`three`).</p>
+                            <p class="text-soft">Boots eleven subsystems, pre-warms shaders, locks the pointer, and runs a local FPS combat loop with procedural rendering, weapons, AI, HUD, and synthesized audio; quality still trails real CoD frames.</p>
+                <p><a class="text-link" href="functionality/index.html">Browse the full functionality index →</a></p>
+    </section>
+
+    <section class="content-section reading-column" aria-labelledby="ov-think">
+        <header class="section-intro">
+            <h2 id="ov-think">How to think about it</h2>
+        </header>
+                    <p>An Engine sequences eleven isolated subsystems that communicate only through a shared context and a small event bus; art and audio are code; tooling proves visual changes.</p>
+                <p><a class="text-link" href="how-it-works/index.html">Read the architecture →</a></p>
+    </section>
+
+    <div class="split content-section">
+        <section aria-labelledby="ov-warn" class="callout callout--warn">
+            <h2 id="ov-warn">Active warnings</h2>
+                            <ul class="callout-list">
+                                            <li>
+                            <a href="why/warnings/fx-self-warms-after-light-count.html">FX must self-warm after light count settles</a>
+                            <span class="badge badge--danger">High</span>                        </li>
+                                            <li>
+                            <a href="why/warnings/point-light-count-recompiles-shaders.html">Changing visible point-light count recompiles shaders</a>
+                            <span class="badge badge--danger">Critical</span>                        </li>
+                                            <li>
+                            <a href="why/warnings/quality-bar-still-below-cod.html">Visual quality still below modern CoD</a>
+                            <span class="badge badge--warn">Medium</span>                        </li>
+                                            <li>
+                            <a href="why/warnings/viewmodel-light-rig-overbright.html">Viewmodel light rig is ~20× over-bright vs the world</a>
+                            <span class="badge badge--danger">High</span>                        </li>
+                                    </ul>
+                    </section>
+
+        <section aria-labelledby="ov-work" class="callout callout--work">
+            <h2 id="ov-work">Current AI work</h2>
+                            <p><strong>Current AI work</strong>
+                   <span class="badge badge--info">completed</span></p>
+                <p>Completed first VibeKB install and source-traced model for Claude of Duty; generating static /docs snapshot for GitHub Pages.</p>
+                <p><a class="text-link" href="current-work/index.html">See current work →</a></p>
+                    </section>
+    </div>
+
+    <section class="next-step content-section" aria-labelledby="ov-next">
+        <h2 id="ov-next">Recommended starting point</h2>
+                <p>VibeKB model for Claude of Duty is populated from source at d9b237b. Next agent should fix the viewmodel lighting mismatch or re-verify capture baselines — not refactor subsystems.</p>
+        <p class="button-row">
+            <a class="btn btn--primary" href="functionality/index.html">Explore functionality</a>
+            <a class="btn" href="handoff/index.html">Read the AI handoff</a>
+        </p>
+    </section>
+</article>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <p><strong>VibeKB</strong> — Understand what your software is doing.</p>
+                <p class="muted">
+                    A living explanation generated from repository-owned content in <code>.vibekb/</code>.
+                    <a href="index.html">About VibeKB</a>
+                </p>
+                <p class="muted site-footer__provenance">Static snapshot · generated 2026-07-26 20:20 UTC · source commit d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25) · not auto-updating</p>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="assets/js/guide.js" defer></script>
+</body>
+</html>

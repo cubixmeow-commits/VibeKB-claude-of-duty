@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data &amp; storage · Claude of Duty (OVERWATCH) — VibeKB</title>
+    <meta name="description" content="A living explanation of what Claude of Duty (OVERWATCH) currently does, how it works, what AI is changing, and why.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Web fonts are a progressive enhancement only. The stylesheet ships a
+         full system-font fallback stack, so the guide renders correctly with no
+         external CDN — required for offline and locked-down static hosting. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/guide.css">
+</head>
+<body data-mode="static">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html">
+                <span class="brand__mark">VibeKB</span>
+                <span class="brand__project">Claude of Duty (OVERWATCH)</span>
+            </a>
+            <form class="site-search" role="search" action="../search/index.html">
+                <label class="visually-hidden" for="site-search-input">Search guide</label>
+                <input id="site-search-input" name="q" type="search" placeholder="Search guide…" autocomplete="off">
+            </form>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="guide-sidebar"
+                hidden
+            >Menu</button>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <aside class="sidebar" id="guide-sidebar" aria-label="Guide navigation">
+        <nav class="sidebar-nav" aria-label="Guide sections">
+            <p class="sidebar-nav__label" id="nav-primary-label">Primary</p>
+            <ul class="sidebar-nav__list" aria-labelledby="nav-primary-label">
+                                                        <li>
+                        <a href="../index.html">
+                            Overview                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../functionality/index.html">
+                            Functionality                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../how-it-works/index.html">
+                            Architecture                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../diagrams/index.html">
+                            Diagrams                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../current-work/index.html">
+                            Current work                        </a>
+                    </li>
+                            </ul>
+
+                            <p class="sidebar-nav__label" id="nav-explore-label">Explore</p>
+                <ul class="sidebar-nav__list sidebar-nav__list--secondary" aria-labelledby="nav-explore-label">
+                                                                    <li>
+                            <a href="../data/index.html" aria-current="page">
+                                Data &amp; storage                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../files/index.html">
+                                Files that matter                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../changes/index.html">
+                                Changes                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../why/index.html">
+                                Decisions &amp; rationale                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../handoff/index.html">
+                                AI handoff                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../reference/index.html">
+                                Reference                            </a>
+                        </li>
+                                    </ul>
+                    </nav>
+    </aside>
+
+    <div class="app-main">
+                    <p class="generated-notice" role="note">
+                Generated output — this is a static snapshot rendered from <code>.vibekb/</code>. The
+                <code>.vibekb/</code> content is the source of truth. See <a href="../reference/index.html">Reference</a> for provenance.
+            </p>
+                
+        <main id="main" class="wrap">
+            <article class="view view-doc">
+    <header class="page-head reading-column">
+        <p class="eyebrow">Data &amp; storage</p>
+        <h1>What the software stores</h1>
+        <p class="lede">Where data comes from, where it goes, and what it means to the application.</p>
+    </header>
+
+            <section class="doc-section content-section"><div class="prose reading-column"><h3>Persistence mechanisms</h3>
+<div class="table-wrap"><table>
+<tr>
+<th>Store</th>
+<th>What</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>Git repository</td>
+<td>Source of truth for code/model</td>
+<td>Application behavior</td>
+</tr>
+<tr>
+<td><code>shots/</code> (gitignored)</td>
+<td>Capture PNGs</td>
+<td>Regenerated via tools; can be huge</td>
+</tr>
+<tr>
+<td><code>dist/</code> (gitignored)</td>
+<td>Vite production build</td>
+<td><code>npm run build</code></td>
+</tr>
+<tr>
+<td>Browser RAM / GPU</td>
+<td>Live game state</td>
+<td>Lost on refresh</td>
+</tr>
+<tr>
+<td>Web Audio graph</td>
+<td>Runtime audio nodes</td>
+<td>Requires user gesture</td>
+</tr>
+</table></div>
+<h3>Explicitly absent</h3>
+<p>localStorage / sessionStorage / indexedDB / cookies for game state — not used in <code>src/</code> gameplay paths (source search).</p></div></section>
+    
+            <section class="doc-section content-section">
+            <header class="section-intro reading-column">
+                <h2>Data flow</h2>
+            </header>
+            <div class="prose reading-column"><h3>In-memory state</h3>
+<ul>
+<li><code>ctx.time</code>, <code>ctx.input</code>, <code>ctx.rng</code>, <code>ctx.config</code></li>
+<li>World meshes / lights in <code>ctx.scene</code> and <code>ctx.viewScene</code></li>
+<li>Physics BVH, characters, bodies, ragdolls</li>
+<li>Weapon ammo/ADS state, player health/movement, AI agents</li>
+</ul>
+<h3>Events (canonical)</h3>
+<p>Documented in <code>ARCHITECTURE.md</code>: <code>weapon:<em></code>, <code>bullet:</em></code>, <code>damage:<em></code>, <code>actor:death</code>, <code>player:</em></code>, <code>explosion</code>, <code>resize</code>.</p>
+<h3>Not present</h3>
+<p>No gameplay <code>fetch</code>, WebSocket, or backend. Tooling talks to a local Vite server only.</p></div>
+        </section>
+    
+    <section class="doc-section content-section wide-section" aria-labelledby="data-use">
+        <header class="section-intro reading-column">
+            <h2 id="data-use">Which functionality touches each store</h2>
+        </header>
+                    <p class="muted">No data stores are declared by functionality records.</p>
+            </section>
+</article>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <p><strong>VibeKB</strong> — Understand what your software is doing.</p>
+                <p class="muted">
+                    A living explanation generated from repository-owned content in <code>.vibekb/</code>.
+                    <a href="../index.html">About VibeKB</a>
+                </p>
+                <p class="muted site-footer__provenance">Static snapshot · generated 2026-07-26 20:20 UTC · source commit d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25) · not auto-updating</p>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="../assets/js/guide.js" defer></script>
+</body>
+</html>

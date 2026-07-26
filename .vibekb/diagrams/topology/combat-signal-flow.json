@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "weapons",
+      "title": "Weapons",
+      "purpose": "Accepts fire input, plays viewmodel recoil, emits weapon:fire and starts projectile presentation.",
+      "location": "src/weapons",
+      "functionality": [
+        "fire-weapon",
+        "simulate-ballistics"
+      ],
+      "warnings": [
+        "viewmodel-light-rig-overbright"
+      ],
+      "files": [
+        {
+          "path": "src/weapons/index.js",
+          "role": "primary implementation",
+          "reason": "tryFire emits weapon:fire and drives ballistics."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "purpose": "Authoritative ray/penetration queries; emits bullet:impact and damage:dealt.",
+      "location": "src/physics",
+      "functionality": [
+        "penetrate-surfaces",
+        "simulate-ballistics"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/physics/index.js",
+          "role": "primary implementation",
+          "reason": "fireBullet emits impact/damage events."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "target",
+      "title": "Target (player/AI)",
+      "purpose": "Listens for damage:dealt aimed at itself and applies health changes.",
+      "location": "src/player \u00b7 src/ai",
+      "functionality": [
+        "track-player-health",
+        "spawn-drive-ai"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/player/health.js",
+          "role": "primary implementation",
+          "reason": "Applies damage and emits damage:taken."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "fx",
+      "title": "FX",
+      "purpose": "Spawns tracers, impacts, decals, muzzle flash from combat events.",
+      "location": "src/fx",
+      "functionality": [
+        "spawn-combat-fx"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/fx/index.js",
+          "role": "primary implementation",
+          "reason": "Subscribes to weapon/bullet/explosion events."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "audio",
+      "title": "Audio",
+      "purpose": "Synthesizes shots, impacts, and hurt cues from the same events.",
+      "location": "src/audio",
+      "functionality": [
+        "synthesize-audio"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/audio/index.js",
+          "role": "primary implementation",
+          "reason": "Event listeners drive Web Audio voices."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    },
+    {
+      "id": "ui",
+      "title": "UI HUD",
+      "purpose": "Shows hitmarkers, damage indicators, ammo, and killfeed; filters player-targeted damage:dealt.",
+      "location": "src/ui",
+      "functionality": [
+        "render-hud"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/ui/index.js",
+          "role": "primary implementation",
+          "reason": "HUD event filters and widget updates."
+        }
+      ],
+      "verification": "verified-from-source",
+      "uncertainty": ""
+    }
+  ],
+  "edges": [
+    {
+      "id": "weapons-emits-physics",
+      "from": "weapons",
+      "to": "physics",
+      "mechanism": "emits",
+      "label": "weapon:fire / ballistics",
+      "explanation": "Weapons emit weapon:fire and ask physics/ballistics to resolve hits; physics owns impact authority.",
+      "functionality": [
+        "fire-weapon",
+        "simulate-ballistics"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/weapons/index.js",
+          "role": "caller",
+          "reason": "Emits weapon:fire with origin/dir/seed."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "weapons/index.js emit weapon:fire; physics fireBullet",
+      "uncertainty": ""
+    },
+    {
+      "id": "physics-emits-target",
+      "from": "physics",
+      "to": "target",
+      "mechanism": "emits",
+      "label": "damage:dealt",
+      "explanation": "Physics emits damage:dealt; the target listener applies health \u2014 emitters do not also subtract.",
+      "functionality": [
+        "penetrate-surfaces",
+        "track-player-health"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/physics/index.js",
+          "role": "caller",
+          "reason": "Emits damage:dealt after a damaging impact."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "physics/index.js damage:dealt emit; player listens",
+      "uncertainty": ""
+    },
+    {
+      "id": "weapons-emits-fx",
+      "from": "weapons",
+      "to": "fx",
+      "mechanism": "emits",
+      "label": "weapon:fire",
+      "explanation": "FX listens for weapon:fire (and related events) to spawn muzzle flash and shells.",
+      "functionality": [
+        "spawn-combat-fx",
+        "fire-weapon"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/fx/index.js",
+          "role": "callee",
+          "reason": "Subscribes to weapon:fire."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "fx/index.js event subscriptions",
+      "uncertainty": ""
+    },
+    {
+      "id": "physics-emits-fx",
+      "from": "physics",
+      "to": "fx",
+      "mechanism": "emits",
+      "label": "bullet:impact",
+      "explanation": "Impact events carry surface/normal/point so FX can place decals and particles.",
+      "functionality": [
+        "spawn-combat-fx",
+        "penetrate-surfaces"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/physics/index.js",
+          "role": "caller",
+          "reason": "Emits bullet:impact on entry/exit."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "physics bullet:impact emit",
+      "uncertainty": ""
+    },
+    {
+      "id": "events-to-audio",
+      "from": "weapons",
+      "to": "audio",
+      "mechanism": "emits",
+      "label": "weapon:fire",
+      "explanation": "Audio synthesizes shots from weapon:fire after the AudioContext is unlocked by a user gesture.",
+      "functionality": [
+        "synthesize-audio",
+        "fire-weapon"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/audio/index.js",
+          "role": "callee",
+          "reason": "Listens for weapon:fire and related events."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "audio/index.js listeners list",
+      "uncertainty": ""
+    },
+    {
+      "id": "target-to-ui",
+      "from": "target",
+      "to": "ui",
+      "mechanism": "emits",
+      "label": "damage:taken",
+      "explanation": "Player health emits damage:taken which UI uses for hurt indicators; UI also filters damage:dealt for hitmarkers.",
+      "functionality": [
+        "render-hud",
+        "track-player-health"
+      ],
+      "warnings": [],
+      "files": [
+        {
+          "path": "src/ui/index.js",
+          "role": "callee",
+          "reason": "Handles damage:taken and filtered damage:dealt."
+        }
+      ],
+      "verification": "verified-from-source",
+      "basis": "player/health.js emit; ui/index.js handlers",
+      "uncertainty": ""
+    }
+  ]
+}

@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Functionality · Claude of Duty (OVERWATCH) — VibeKB</title>
+    <meta name="description" content="A living explanation of what Claude of Duty (OVERWATCH) currently does, how it works, what AI is changing, and why.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Web fonts are a progressive enhancement only. The stylesheet ships a
+         full system-font fallback stack, so the guide renders correctly with no
+         external CDN — required for offline and locked-down static hosting. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/guide.css">
+</head>
+<body data-mode="static">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html">
+                <span class="brand__mark">VibeKB</span>
+                <span class="brand__project">Claude of Duty (OVERWATCH)</span>
+            </a>
+            <form class="site-search" role="search" action="../search/index.html">
+                <label class="visually-hidden" for="site-search-input">Search guide</label>
+                <input id="site-search-input" name="q" type="search" placeholder="Search guide…" autocomplete="off">
+            </form>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="guide-sidebar"
+                hidden
+            >Menu</button>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <aside class="sidebar" id="guide-sidebar" aria-label="Guide navigation">
+        <nav class="sidebar-nav" aria-label="Guide sections">
+            <p class="sidebar-nav__label" id="nav-primary-label">Primary</p>
+            <ul class="sidebar-nav__list" aria-labelledby="nav-primary-label">
+                                                        <li>
+                        <a href="../index.html">
+                            Overview                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../functionality/index.html" aria-current="page">
+                            Functionality                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../how-it-works/index.html">
+                            Architecture                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../diagrams/index.html">
+                            Diagrams                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../current-work/index.html">
+                            Current work                        </a>
+                    </li>
+                            </ul>
+
+                            <p class="sidebar-nav__label" id="nav-explore-label">Explore</p>
+                <ul class="sidebar-nav__list sidebar-nav__list--secondary" aria-labelledby="nav-explore-label">
+                                                                    <li>
+                            <a href="../data/index.html">
+                                Data &amp; storage                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../files/index.html">
+                                Files that matter                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../changes/index.html">
+                                Changes                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../why/index.html">
+                                Decisions &amp; rationale                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../handoff/index.html">
+                                AI handoff                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../reference/index.html">
+                                Reference                            </a>
+                        </li>
+                                    </ul>
+                    </nav>
+    </aside>
+
+    <div class="app-main">
+                    <p class="generated-notice" role="note">
+                Generated output — this is a static snapshot rendered from <code>.vibekb/</code>. The
+                <code>.vibekb/</code> content is the source of truth. See <a href="../reference/index.html">Reference</a> for provenance.
+            </p>
+                
+        <main id="main" class="wrap">
+            <article class="view view-func-index">
+    <header class="page-head reading-column">
+        <p class="eyebrow">Functionality index</p>
+        <h1>Everything the software does</h1>
+        <p class="lede">Functionality is the primary unit. Each item is something the software does, with its real status and how it was verified.</p>
+    </header>
+
+    <form class="filters wide-section" method="get" action="../functionality/index.html">
+        <input type="hidden" name="view" value="functionality">
+        <div class="filters__row">
+            <label>Status
+                <select name="status">
+                    <option value="">Any</option>
+                                            <option value="implemented">Implemented</option>
+                                            <option value="partial">Partially implemented</option>
+                                            <option value="planned">Planned</option>
+                                            <option value="experimental">Experimental</option>
+                                            <option value="disabled">Disabled</option>
+                                            <option value="deprecated">Deprecated</option>
+                                            <option value="broken">Broken</option>
+                                            <option value="unknown">Unknown</option>
+                                            <option value="needs-verification">Needs verification</option>
+                                    </select>
+            </label>
+            <label>Area
+                <select name="area">
+                    <option value="">Any</option>
+                                            <option value="boot-engine">Boot &amp; engine</option>
+                                            <option value="player">Player control</option>
+                                            <option value="combat">Weapons &amp; combat</option>
+                                            <option value="physics">Physics</option>
+                                            <option value="world">World &amp; level</option>
+                                            <option value="rendering">Rendering pipeline</option>
+                                            <option value="look">Materials &amp; sky</option>
+                                            <option value="presentation">FX, audio &amp; UI</option>
+                                            <option value="ai">Enemy AI</option>
+                                            <option value="tooling">Capture &amp; QA tooling</option>
+                                    </select>
+            </label>
+            <label>Verification
+                <select name="verification">
+                    <option value="">Any</option>
+                                            <option value="verified-by-test">Verified by test</option>
+                                            <option value="verified-manually">Verified manually</option>
+                                            <option value="verified-from-source">Verified from source</option>
+                                            <option value="inferred-from-source">Inferred from source</option>
+                                            <option value="reported-by-developer">Reported by developer</option>
+                                            <option value="not-verified">Not verified</option>
+                                            <option value="verification-failed">Verification failed</option>
+                                            <option value="superseded">Superseded</option>
+                                            <option value="contradicted">Contradicted</option>
+                                    </select>
+            </label>
+            <label>Facing
+                <select name="facing">
+                    <option value="">Any</option>
+                    <option value="user">User-facing</option>
+                    <option value="system">System</option>
+                </select>
+            </label>
+            <div class="filters__actions">
+                <button type="submit" class="btn btn--primary">Filter</button>
+                <a class="btn" id="clear-filters" href="../functionality/index.html">Clear</a>
+            </div>
+        </div>
+    </form>
+
+                            <section class="group-block wide-section" aria-labelledby="grp-boot-engine">
+            <header class="section-intro">
+                <h2 id="grp-boot-engine">Boot &amp; engine</h2>
+                                    <p class="section-intro__support">How the game starts, registers subsystems, steps the frame loop, handles input, and pre-warms shaders.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="boot-engine"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/boot-game.html">
+                                    Boot the game                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Loads index.html, creates the Engine with canvas/config, awaits subsystem init, optionally prewarms, then starts the frame loop \u2014 or shows a full-screen boot failure.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>The browser loads index.html, which imports src/main.js as a module.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="boot-engine"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/register-subsystems.html">
+                                    Register and resolve subsystems                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Each gameplay domain is a class with static id/deps; the Registry topo-sorts them and exposes runtime lookup via ctx.get without cross-imports.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Engine.add(SystemClass) during boot; Registry.resolve() during engine.init().</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="boot-engine"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/run-frame-loop.html">
+                                    Run the fixed-timestep frame loop                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Each animation frame begins input, steps physics at 120 Hz with a spiral-of-death cap, runs update/lateUpdate, then asks render to draw.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>requestAnimationFrame after engine.start(), or Engine.step() pumped by the capture harness.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="boot-engine"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/handle-pointer-input.html">
+                                    Handle pointer lock and controls                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Binds keyboard/mouse to named actions, requests pointer lock on click, and exposes per-frame pressed/held/axis state to subsystems.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>User clicks the canvas or presses a bound key after Input.attach().</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="boot-engine"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/prewarm-shaders.html">
+                                    Pre-warm shader programs before play                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Compiles WebGL program permutations during boot so gameplay does not hitch on first draw; intended to be pixel-neutral versus the baseline gate.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>src/main.js awaits prewarm(engine) after init unless ?prewarm=0.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="boot-engine"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/select-quality-preset.html">
+                                    Select a quality preset                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Maps low/medium/high/ultra presets to render-scale, shadows, TAA/GTAO/SSR/volumetrics, and particle/decal budgets that every subsystem must respect.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>createConfig({ quality }) at boot, typically from ?q= URL param (default ultra).</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-player">
+            <header class="section-intro">
+                <h2 id="grp-player">Player control</h2>
+                                    <p class="section-intro__support">Movement state machine, camera feel, and player health.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="player"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/move-player.html">
+                                    Move the player character                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">A 120 Hz interruptible movement state machine drives stand/crouch/prone/sprint/tactical-sprint/slide/jump/fall/mantle/vault plus lean, colliding through the physics capsule controller.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Player fixedUpdate/update while control is enabled and the player is not dead.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="player"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/feel-camera.html">
+                                    Apply first-person camera feel                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Springs and camera rig produce recoil/land/ADS-responsive view bob and feel on top of the player capsule eye position.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Every player update after movement integrates camera springs into ctx.camera.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="player"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/track-player-health.html">
+                                    Track player health and damage                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Applies incoming damage:dealt aimed at the local player, regenerates, emits damage:taken, and drives a low-health render pass.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Physics or AI emits damage:dealt with target player / isPlayer; Health.update runs each frame.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-combat">
+            <header class="section-intro">
+                <h2 id="grp-combat">Weapons &amp; combat</h2>
+                                    <p class="section-intro__support">Procedural weapons, ADS, fire, reload, and travelling ballistics.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="combat"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/build-procedural-weapons.html">
+                                    Build procedural weapon viewmodels                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Assembles rifle, SMG, and pistol from dimensioned hard-surface parts plus gloved hands, with no external mesh or texture files.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>WeaponSystem.init builds materials, models, viewmodel rig, and ballistics sim.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="combat"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/fire-weapon.html">
+                                    Fire the current weapon                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">On fire input, respects fire mode and RPM, emits weapon:fire / weapon:shell, drives recoil and ballistics, and notifies FX/audio/UI through the event bus.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Player holds/presses fire while pointer-locked, not empty, not reloading/switching.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="combat"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/aim-down-sights.html">
+                                    Aim down sights                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Blends the viewmodel and FOV into an ADS pose, scales sensitivity, and can engage the render ADS depth-of-field path while sights are up.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Player holds RMB / ads action while not sliding, mantling, or dead.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="combat"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/reload-weapon.html">
+                                    Reload the current weapon                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Plays a phased reload clip, emits weapon:reload phase events, and restocks the magazine from reserve when the clip completes.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Player presses reload (R) with reserve ammo and a non-full magazine.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="combat"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/simulate-ballistics.html">
+                                    Simulate travelling ballistics                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Spawns projectiles with travel time, gravity, and drag; physics performs multi-layer penetration and emits bullet:impact / damage:dealt.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>A successful weapon fire (or AI shot path) starts a projectile / fireBullet query.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-physics">
+            <header class="section-intro">
+                <h2 id="grp-physics">Physics</h2>
+                                    <p class="section-intro__support">Custom BVH, capsule controller, penetration, rigid bodies, and ragdolls.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="physics"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/build-static-bvh.html">
+                                    Build the static world BVH                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Builds a binned-SAH BVH over the level triangle soup so raycasts and capsule sweeps are fast and deterministic.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>World (and others) call physics.addStatic / addStaticGroup; BVH rebuilds as static geometry is registered.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="physics"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/control-character-capsule.html">
+                                    Control character capsules                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Provides swept-capsule character controllers with step/slope handling used by the player (and available to AI).</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>player/ai call physics.createCharacter and CharacterController.move each fixed step.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="physics"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/penetrate-surfaces.html">
+                                    Penetrate multi-layer surfaces                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Bullet queries continue through materials with penetration budgets, tagging each impact with surface type for FX and audio.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>physics.fireBullet / Ballistics after a shot is authorized.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="physics"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/simulate-ragdolls.html">
+                                    Simulate ragdoll deaths                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Creates PBD ragdolls (optionally from a skinned skeleton) on actor death and steps them with the impulse rigid-body world.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>actor:death event or explicit physics.createRagdoll / createRagdollFromSkeleton.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-world">
+            <header class="section-intro">
+                <h2 id="grp-world">World &amp; level</h2>
+                                    <p class="section-intro__support">Market-street geometry, props, collision registration, and practical lights.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="world"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/build-market-street.html">
+                                    Build the market-street world                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Procedurally assembles an enterable ~120\u00d7120 m market street from a modular building kit, interiors, ground, and instanced props, then registers collision.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>WorldSystem.init after materials and physics are available.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="world"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/stabilise-point-lights.html">
+                                    Keep visible point-light count stable                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Parks ballast lights and/or zeros intensity without toggling visibility so Three.js does not recompile every lit material when lamps cull.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>World lateUpdate calls _stabiliseLightCount; FX fades intensity instead of visible=false.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-rendering">
+            <header class="section-intro">
+                <h2 id="grp-rendering">Rendering pipeline</h2>
+                                    <p class="section-intro__support">HDR frame graph, shadows, post stack, and separate viewmodel lighting.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="rendering"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/render-hdr-frame.html">
+                                    Render an HDR frame                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Owns WebGLRenderer and the frame graph: prepass, shadows, forward/world, viewmodel, TAA, motion blur, bloom, exposure, and AgX composite.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Engine calls renderSystem.render(ctx) once per frame after lateUpdate.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="rendering"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/cast-cascaded-shadows.html">
+                                    Cast cascaded shadow maps                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Renders CSM into a sampler2DArray with texel snapping and PCSS-style contact hardening for the sun key light.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Each frame inside the render graph when shadows are enabled by the quality preset.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="rendering"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/composite-post-effects.html">
+                                    Composite post-processing                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Applies GTAO, TAA with YCoCg variance clipping, motion blur, bloom pyramid, EV100 metering, grade LUT, and AgX tonemap per quality flags.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>End of render graph after world and viewmodel targets are available.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="partial"
+                        data-area="rendering"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/light-viewmodel.html">
+                                    Light the viewmodel separately                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--warn">Partially implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Draws hands/weapon in viewScene with a dedicated light rig and cleared depth so the gun never clips world geometry — at the cost of large irradiance mismatch vs the world.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Render graph viewmodel pass when viewScene has children (weapon/FX attachments).</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-look">
+            <header class="section-intro">
+                <h2 id="grp-look">Materials &amp; sky</h2>
+                                    <p class="section-intro__support">GPU procedural surfaces and physical atmosphere / IBL.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="look"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/forge-procedural-materials.html">
+                                    Forge procedural PBR materials                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">GPU texture forge generates tiling PBR sets (concrete, brick, metal, wood, fabric, \u2026) with noise, Sobel normals, parallax, and triplanar helpers \u2014 no image files.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>MaterialSystem.init before world/weapons/sky consumers need the library.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="look"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/render-physical-sky.html">
+                                    Render physical sky and fog                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Builds atmospheric scattering, time-of-day celestial bodies, PMREM env maps, volumetric fog and light shafts for IBL and backdrop.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>SkySystem.init/update after render+materials; env map consumed by render materials.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-presentation">
+            <header class="section-intro">
+                <h2 id="grp-presentation">FX, audio &amp; UI</h2>
+                                    <p class="section-intro__support">Particles/decals, synthesized audio, and the DOM HUD.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="presentation"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/spawn-combat-fx.html">
+                                    Spawn combat FX                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Listens for weapon/impact/explosion events and renders GPU particles, decals, tracers, muzzle flash, shells, and local lights within quality budgets.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Canonical events such as weapon:fire, bullet:impact, bullet:tracer, explosion, actor:death.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="presentation"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/synthesize-audio.html">
+                                    Synthesize game audio                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Builds a Web Audio graph after a user gesture and synthesizes weapons, foley, voice barks, ambience, HRTF spatialisation, convolution reverb, and occlusion \u2014 with zero audio files.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>First user gesture starts AudioContext; thereafter canonical game events drive voices.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="presentation"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/render-hud.html">
+                                    Render the HUD and menus                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Mounts a DOM/CSS HUD \u2014 crosshair, hitmarkers, damage indicators, health, ammo, compass, minimap, killfeed, prompts \u2014 and a pause menu tied to pointer-lock state.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>UiSystem.init mounts into #ui; updates each frame from subsystem getters and events.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-ai">
+            <header class="section-intro">
+                <h2 id="grp-ai">Enemy AI</h2>
+                                    <p class="section-intro__support">Soldiers, navmesh pathing, perception, cover, and combat behaviour.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="ai"
+                        data-verification="verified-from-source"
+                        data-facing="user">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/spawn-drive-ai.html">
+                                    Spawn and drive enemy AI                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Builds skinned procedural soldiers with perception, state machines, weapons, hit zones, and squad behaviours, emitting combat events into the shared bus.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>AiSystem.init builds materials/nav; populate/spawn places agents (skipped or reduced under deterministic capture unless forced).</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>User-facing</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="ai"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/navigate-ai.html">
+                                    Navigate AI on a nav grid                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Extracts a walkability grid and cover points from the physics BVH, then rations A* / string-pulling path solves per frame.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Built during AiSystem.init (not on first gameplay frame); agents request paths during update.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+                            <section class="group-block wide-section" aria-labelledby="grp-tooling">
+            <header class="section-intro">
+                <h2 id="grp-tooling">Capture &amp; QA tooling</h2>
+                                    <p class="section-intro__support">Deterministic screenshots, pixel gates, and gameplay profiling.</p>
+                            </header>
+            <ul class="record-list">
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="tooling"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/capture-deterministic-shots.html">
+                                    Capture deterministic screenshots                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Playwright harness boots Vite, waits for window.__READY__, applies named shots from src/dev/shots.js, and writes PNGs \u2014 with a lockstep mode for reproducibility.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Developer runs node tools/capture.mjs or tools/baseline.mjs / shotset.mjs.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="tooling"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/gate-visual-regressions.html">
+                                    Gate visual regressions with imagediff                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Per-pixel PNG comparison exits non-zero if any pixel moved — the enforcement mechanism for optimization-must-not-change-the-image.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Developer runs node tools/imagediff.mjs against baseline and candidate shot directories.</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                                    <li class="record-card"
+                        data-status="implemented"
+                        data-area="tooling"
+                        data-verification="verified-from-source"
+                        data-facing="system">
+                        <div class="record-card__row">
+                            <h3 class="record-card__title">
+                                <a class="record-card__link" href="../functionality/profile-gameplay.html">
+                                    Profile real gameplay performance                                </a>
+                            </h3>
+                            <div class="record-card__status">
+                                <span class="badge badge--ok">Implemented</span>                            </div>
+                        </div>
+                        <p class="record-card__summary">Runs a gameplay profiler at real device pixel ratio and reports frame-time distributions plus hitch attribution via per-frame WebGL program counts.</p>
+                        <dl class="record-card__meta">
+                                                            <div>
+                                    <dt>Verification</dt>
+                                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                </div>
+                                                                                        <div>
+                                    <dt>Trigger</dt>
+                                    <dd>Developer runs node tools/profile.mjs (and related perf tools).</dd>
+                                </div>
+                                                        <div>
+                                <dt>Facing</dt>
+                                <dd>System</dd>
+                            </div>
+                            <div>
+                                <dt>Updated</dt>
+                                <dd>2026-07-26</dd>
+                            </div>
+                        </dl>
+                    </li>
+                            </ul>
+        </section>
+    
+    <p class="empty-state" id="filter-empty" hidden>No functionality matches these filters. <a href="../functionality/index.html">Clear filters</a>.</p>
+</article>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <p><strong>VibeKB</strong> — Understand what your software is doing.</p>
+                <p class="muted">
+                    A living explanation generated from repository-owned content in <code>.vibekb/</code>.
+                    <a href="../index.html">About VibeKB</a>
+                </p>
+                <p class="muted site-footer__provenance">Static snapshot · generated 2026-07-26 20:20 UTC · source commit d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25) · not auto-updating</p>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="../assets/js/guide.js" defer></script>
+</body>
+</html>

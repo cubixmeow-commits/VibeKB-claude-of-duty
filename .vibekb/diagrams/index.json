@@ -1,0 +1,14 @@
+{
+  "groups": [
+    {
+      "id": "runtime",
+      "title": "Runtime structure",
+      "description": "How the engine boots, how combat signals move, and how agents keep the understanding layer current."
+    }
+  ],
+  "order": [
+    "content-load-flow",
+    "combat-signal-flow",
+    "self-maintenance-loop"
+  ]
+}

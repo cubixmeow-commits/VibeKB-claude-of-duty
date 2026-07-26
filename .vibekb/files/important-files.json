@@ -1,0 +1,557 @@
+{
+  "files": [
+    {
+      "path": "index.html",
+      "purpose": "Canvas/UI shell and module entry to src/main.js.",
+      "functionality": [
+        "boot-game"
+      ],
+      "runs_when": "Every browser load.",
+      "depended_on_by": [],
+      "depends_on": [
+        "src/main.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Load the page; confirm canvas exists and module boots.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "Composition root: config, subsystem registration, prewarm, ready handshake.",
+      "functionality": [
+        "boot-game",
+        "prewarm-shaders",
+        "register-subsystems"
+      ],
+      "runs_when": "Every boot.",
+      "depended_on_by": [
+        "index.html"
+      ],
+      "depends_on": [
+        "src/core/engine.js",
+        "src/core/prewarm.js",
+        "src/dev/shots.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Boot with and without ?capture=1; confirm __READY__.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/core/engine.js",
+      "purpose": "Frame loop, shared scenes/cameras/time/rng/events/input context.",
+      "functionality": [
+        "run-frame-loop",
+        "register-subsystems"
+      ],
+      "runs_when": "Every frame after start.",
+      "depended_on_by": [
+        "src/main.js"
+      ],
+      "depends_on": [
+        "src/core/registry.js",
+        "src/core/input.js",
+        "src/core/config.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Confirm fixed-step behaviour; pump Engine.step in lockstep.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/core/registry.js",
+      "purpose": "Subsystem registry + EventBus \u2014 the isolation mechanism.",
+      "functionality": [
+        "register-subsystems"
+      ],
+      "runs_when": "Init and every event emit.",
+      "depended_on_by": [
+        "src/core/engine.js"
+      ],
+      "depends_on": [],
+      "safety": "high-impact",
+      "test_after_change": "Add a fake system with deps; confirm topo order and cycle errors.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/core/config.js",
+      "purpose": "Quality presets, physics Hz, unit constants.",
+      "functionality": [
+        "select-quality-preset"
+      ],
+      "runs_when": "Boot and when quality changes.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "Switch ?q=low vs ultra; confirm passes disable.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/core/input.js",
+      "purpose": "Pointer lock and action map.",
+      "functionality": [
+        "handle-pointer-input"
+      ],
+      "runs_when": "Every frame while attached.",
+      "depended_on_by": [
+        "src/core/engine.js"
+      ],
+      "depends_on": [],
+      "safety": "moderate-impact",
+      "test_after_change": "Click canvas; verify lock and WASD/fire actions.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/core/prewarm.js",
+      "purpose": "Shader pre-warm orchestration and pixel-neutrality constraints.",
+      "functionality": [
+        "prewarm-shaders"
+      ],
+      "runs_when": "Once after init (default on).",
+      "depended_on_by": [
+        "src/main.js"
+      ],
+      "depends_on": [
+        "src/render/index.js",
+        "src/world/index.js",
+        "src/ai/index.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "baseline + imagediff with prewarm=0 vs 1.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/core/rng.js",
+      "purpose": "Deterministic RNG used instead of Math.random in gameplay/visuals.",
+      "functionality": [
+        "run-frame-loop"
+      ],
+      "runs_when": "Whenever systems need randomness.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "Capture twice; outputs should match in deterministic mode.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "purpose": "Multi-agent contract: ownership, events, surfaces, render integration rules.",
+      "functionality": [
+        "register-subsystems",
+        "stabilise-point-lights"
+      ],
+      "runs_when": "Read before any subsystem edit.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "high-impact",
+      "test_after_change": "Treat as policy; do not violate in new code.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/render/index.js",
+      "purpose": "HDR pipeline owner, light budget, viewmodel pass, public render API.",
+      "functionality": [
+        "render-hdr-frame",
+        "light-viewmodel",
+        "cast-cascaded-shadows"
+      ],
+      "runs_when": "Every frame.",
+      "depended_on_by": [
+        "src/core/engine.js"
+      ],
+      "depends_on": [
+        "src/render/csm.js",
+        "src/render/composite.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Capture hero/weapon shots; watch program counts when editing lights.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/render/csm.js",
+      "purpose": "Cascaded shadow maps implementation.",
+      "functionality": [
+        "cast-cascaded-shadows"
+      ],
+      "runs_when": "Each shadowed frame.",
+      "depended_on_by": [
+        "src/render/index.js"
+      ],
+      "depends_on": [],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "Toggle quality cascades; check shadow stability.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/materials/index.js",
+      "purpose": "Procedural material system entry / library access.",
+      "functionality": [
+        "forge-procedural-materials"
+      ],
+      "runs_when": "Boot before world/weapons.",
+      "depended_on_by": [
+        "src/render/index.js"
+      ],
+      "depends_on": [
+        "src/materials/generator.js",
+        "src/materials/library.js"
+      ],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "Boot materials preview if present; check tiling surfaces.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/sky/index.js",
+      "purpose": "Atmosphere, env map, volumetrics entry.",
+      "functionality": [
+        "render-physical-sky"
+      ],
+      "runs_when": "Boot + updates.",
+      "depended_on_by": [
+        "src/render/index.js",
+        "src/materials/index.js"
+      ],
+      "depends_on": [],
+      "safety": "moderate-impact",
+      "test_after_change": "Compare day/night shots.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/world/index.js",
+      "purpose": "Level build, practical lights, light-count stabilisation, collision registration.",
+      "functionality": [
+        "build-market-street",
+        "stabilise-point-lights"
+      ],
+      "runs_when": "Boot + lateUpdate.",
+      "depended_on_by": [
+        "src/materials/index.js",
+        "src/physics/index.js"
+      ],
+      "depends_on": [
+        "src/world/builder.js",
+        "src/world/layout.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Walk interiors; watch for shader compile spikes when editing lights.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/physics/index.js",
+      "purpose": "Physics public API: BVH, characters, bullets, ragdolls, events.",
+      "functionality": [
+        "build-static-bvh",
+        "control-character-capsule",
+        "penetrate-surfaces",
+        "simulate-ragdolls"
+      ],
+      "runs_when": "fixedUpdate + queries.",
+      "depended_on_by": [],
+      "depends_on": [
+        "src/physics/bvh.js",
+        "src/physics/character.js",
+        "src/physics/penetration.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "physics/selftest.js; fire through cover.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/physics/bvh.js",
+      "purpose": "Binned-SAH static world BVH.",
+      "functionality": [
+        "build-static-bvh"
+      ],
+      "runs_when": "After static mesh registration / rebuild.",
+      "depended_on_by": [
+        "src/physics/index.js"
+      ],
+      "depends_on": [],
+      "safety": "high-impact",
+      "test_after_change": "Rebuild timing; raycast correctness.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/player/index.js",
+      "purpose": "Player facade: movement, camera, health, events.",
+      "functionality": [
+        "move-player",
+        "feel-camera",
+        "track-player-health"
+      ],
+      "runs_when": "Every simulation frame.",
+      "depended_on_by": [
+        "src/physics/index.js"
+      ],
+      "depends_on": [
+        "src/player/movement.js",
+        "src/player/health.js",
+        "src/player/camera.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Exercise slide/mantle/damage.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/player/movement.js",
+      "purpose": "Movement state machine at 120 Hz.",
+      "functionality": [
+        "move-player"
+      ],
+      "runs_when": "Player fixedUpdate.",
+      "depended_on_by": [
+        "src/player/index.js"
+      ],
+      "depends_on": [
+        "src/player/mantle.js",
+        "src/player/tuning.js"
+      ],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "feeltest / manual move cases.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/weapons/index.js",
+      "purpose": "Weapons facade: fire/reload/ADS/swap + events.",
+      "functionality": [
+        "fire-weapon",
+        "reload-weapon",
+        "aim-down-sights",
+        "build-procedural-weapons"
+      ],
+      "runs_when": "Player combat input.",
+      "depended_on_by": [
+        "src/materials/index.js",
+        "src/physics/index.js"
+      ],
+      "depends_on": [
+        "src/weapons/viewmodel.js",
+        "src/weapons/ballistics.js",
+        "src/weapons/defs.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Fire all three weapons; confirm events.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/weapons/materials.js",
+      "purpose": "Weapon/hand materials including albedo crush for view light mismatch.",
+      "functionality": [
+        "build-procedural-weapons",
+        "light-viewmodel"
+      ],
+      "runs_when": "Weapon init.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "Weapon close-ups; do not 'fix brightness' without addressing the rig.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/weapons/ballistics.js",
+      "purpose": "Travelling projectiles + tracer events.",
+      "functionality": [
+        "simulate-ballistics"
+      ],
+      "runs_when": "On fire.",
+      "depended_on_by": [
+        "src/weapons/index.js"
+      ],
+      "depends_on": [
+        "src/physics/index.js"
+      ],
+      "safety": "moderate-impact",
+      "test_after_change": "Observe travel time/drop.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/fx/index.js",
+      "purpose": "FX event wiring, budgets, deferred self-prewarm.",
+      "functionality": [
+        "spawn-combat-fx"
+      ],
+      "runs_when": "On combat events + frame 2 warm.",
+      "depended_on_by": [
+        "src/render/index.js"
+      ],
+      "depends_on": [
+        "src/fx/particles.js",
+        "src/fx/decals.js",
+        "src/fx/lights.js"
+      ],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "First shot after boot should not hitch if warm succeeded.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/ai/index.js",
+      "purpose": "AI system: soldiers, nav, squads, combat events.",
+      "functionality": [
+        "spawn-drive-ai",
+        "navigate-ai"
+      ],
+      "runs_when": "Boot + updates.",
+      "depended_on_by": [
+        "src/physics/index.js",
+        "src/world/index.js"
+      ],
+      "depends_on": [
+        "src/ai/agent.js",
+        "src/ai/nav.js",
+        "src/ai/squad.js"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Force populate; engage firefight staging.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/ai/nav.js",
+      "purpose": "Nav grid + cover extraction from BVH.",
+      "functionality": [
+        "navigate-ai"
+      ],
+      "runs_when": "AI init / path requests.",
+      "depended_on_by": [
+        "src/ai/index.js"
+      ],
+      "depends_on": [],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "Inspect cover points; path budgets.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/ui/index.js",
+      "purpose": "HUD/menu orchestration and event filters.",
+      "functionality": [
+        "render-hud"
+      ],
+      "runs_when": "Each frame after mount.",
+      "depended_on_by": [
+        "src/render/index.js"
+      ],
+      "depends_on": [
+        "src/ui/crosshair.js",
+        "src/ui/killfeed.js",
+        "src/ui/menu.js"
+      ],
+      "safety": "moderate-impact",
+      "test_after_change": "Verify hitmarker filtering for player damage.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/audio/index.js",
+      "purpose": "Web Audio synthesis graph and event listeners.",
+      "functionality": [
+        "synthesize-audio"
+      ],
+      "runs_when": "After user gesture + on events.",
+      "depended_on_by": [],
+      "depends_on": [
+        "src/audio/mixer.js",
+        "src/audio/spatial.js",
+        "src/audio/weapons.js"
+      ],
+      "safety": "moderate-impact",
+      "test_after_change": "Click to unlock audio; fire and walk.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "src/dev/shots.js",
+      "purpose": "Named camera/pose shots and lockstep pump API for capture.",
+      "functionality": [
+        "capture-deterministic-shots"
+      ],
+      "runs_when": "Capture harness / URL shot names.",
+      "depended_on_by": [
+        "src/main.js"
+      ],
+      "depends_on": [],
+      "safety": "understand-dependencies-first",
+      "test_after_change": "tools/capture.mjs --list / one shot.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "tools/capture.mjs",
+      "purpose": "Single-shot Playwright capture entry.",
+      "functionality": [
+        "capture-deterministic-shots"
+      ],
+      "runs_when": "Manual/CI capture.",
+      "depended_on_by": [],
+      "depends_on": [
+        "src/dev/shots.js",
+        "vite.config.js"
+      ],
+      "safety": "moderate-impact",
+      "test_after_change": "Capture one shot to shots/.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "tools/baseline.mjs",
+      "purpose": "Isolated reproducible multi-shot baseline generator.",
+      "functionality": [
+        "capture-deterministic-shots",
+        "gate-visual-regressions"
+      ],
+      "runs_when": "Before imagediff gates.",
+      "depended_on_by": [],
+      "depends_on": [
+        "tools/capture.mjs"
+      ],
+      "safety": "high-impact",
+      "test_after_change": "Run twice; confirm bit-identical.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "tools/imagediff.mjs",
+      "purpose": "Per-pixel regression gate.",
+      "functionality": [
+        "gate-visual-regressions"
+      ],
+      "runs_when": "After baseline vs candidate capture.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "high-impact",
+      "test_after_change": "Introduce a 1px change; confirm non-zero exit.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "tools/profile.mjs",
+      "purpose": "Gameplay frame-time distribution + hitch attribution.",
+      "functionality": [
+        "profile-gameplay"
+      ],
+      "runs_when": "Perf investigations.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "moderate-impact",
+      "test_after_change": "Compare p50/p99 under motion.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "vite.config.js",
+      "purpose": "Dev server host/port/HMR flags required by the harness.",
+      "functionality": [
+        "capture-deterministic-shots",
+        "boot-game"
+      ],
+      "runs_when": "npm run dev / capture spawn.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "moderate-impact",
+      "test_after_change": "Confirm 127.0.0.1:5173 reachable from Playwright.",
+      "provenance": "verified-from-source"
+    },
+    {
+      "path": "package.json",
+      "purpose": "Scripts and dependencies (three + vite/playwright/pngjs).",
+      "functionality": [
+        "boot-game"
+      ],
+      "runs_when": "Install/build.",
+      "depended_on_by": [],
+      "depends_on": [],
+      "safety": "low-impact",
+      "test_after_change": "npm install; npm run build.",
+      "provenance": "verified-from-source"
+    }
+  ]
+}

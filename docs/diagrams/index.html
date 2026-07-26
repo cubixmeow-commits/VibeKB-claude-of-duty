@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diagrams · Claude of Duty (OVERWATCH) — VibeKB</title>
+    <meta name="description" content="A living explanation of what Claude of Duty (OVERWATCH) currently does, how it works, what AI is changing, and why.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Web fonts are a progressive enhancement only. The stylesheet ships a
+         full system-font fallback stack, so the guide renders correctly with no
+         external CDN — required for offline and locked-down static hosting. -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/guide.css">
+</head>
+<body data-mode="static">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="../index.html">
+                <span class="brand__mark">VibeKB</span>
+                <span class="brand__project">Claude of Duty (OVERWATCH)</span>
+            </a>
+            <form class="site-search" role="search" action="../search/index.html">
+                <label class="visually-hidden" for="site-search-input">Search guide</label>
+                <input id="site-search-input" name="q" type="search" placeholder="Search guide…" autocomplete="off">
+            </form>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="guide-sidebar"
+                hidden
+            >Menu</button>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <aside class="sidebar" id="guide-sidebar" aria-label="Guide navigation">
+        <nav class="sidebar-nav" aria-label="Guide sections">
+            <p class="sidebar-nav__label" id="nav-primary-label">Primary</p>
+            <ul class="sidebar-nav__list" aria-labelledby="nav-primary-label">
+                                                        <li>
+                        <a href="../index.html">
+                            Overview                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../functionality/index.html">
+                            Functionality                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../how-it-works/index.html">
+                            Architecture                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../diagrams/index.html" aria-current="page">
+                            Diagrams                        </a>
+                    </li>
+                                                        <li>
+                        <a href="../current-work/index.html">
+                            Current work                        </a>
+                    </li>
+                            </ul>
+
+                            <p class="sidebar-nav__label" id="nav-explore-label">Explore</p>
+                <ul class="sidebar-nav__list sidebar-nav__list--secondary" aria-labelledby="nav-explore-label">
+                                                                    <li>
+                            <a href="../data/index.html">
+                                Data &amp; storage                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../files/index.html">
+                                Files that matter                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../changes/index.html">
+                                Changes                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../why/index.html">
+                                Decisions &amp; rationale                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../handoff/index.html">
+                                AI handoff                            </a>
+                        </li>
+                                                                    <li>
+                            <a href="../reference/index.html">
+                                Reference                            </a>
+                        </li>
+                                    </ul>
+                    </nav>
+    </aside>
+
+    <div class="app-main">
+                    <p class="generated-notice" role="note">
+                Generated output — this is a static snapshot rendered from <code>.vibekb/</code>. The
+                <code>.vibekb/</code> content is the source of truth. See <a href="../reference/index.html">Reference</a> for provenance.
+            </p>
+                
+        <main id="main" class="wrap">
+            <article class="view view-doc">
+    <header class="page-head reading-column">
+        <p class="eyebrow">Diagrams</p>
+        <h1>Diagrams</h1>
+        <p class="lede">Source-grounded visual maps of what the software is doing. Each diagram explains what you are seeing, how it was verified, and what remains uncertain — and links back to the functionality and warnings it relates to.</p>
+        <p class="text-soft">Diagrams never claim behaviour that has not been traced to source. Inferred or unverified paths are labelled in the diagram itself.</p>
+    </header>
+
+    
+    <nav class="diagram-toc wide-section" aria-label="Diagram index">
+                                    <a href="#content-load-flow">
+                    <strong>Boot and frame sequencing</strong>
+                    <span class="text-soft">From index.html through Engine init and prewarm into the per-frame fixed-step loop that ends in render.</span>
+                </a>
+                            <a href="#combat-signal-flow">
+                    <strong>Combat signal flow</strong>
+                    <span class="text-soft">How a shot becomes impacts, damage, and presentation across weapons, physics, the target, FX, audio, and UI.</span>
+                </a>
+                            <a href="#self-maintenance-loop">
+                    <strong>Agent maintenance loop</strong>
+                    <span class="text-soft">How an agent should keep this repository&#039;s VibeKB model honest after code changes — detect drift, update records, validate, regenerate /docs.</span>
+                </a>
+                        </nav>
+
+            <h2 class="diagram-group-title reading-column">Runtime structure</h2>
+                    <p class="reading-column text-soft">How the engine boots, how combat signals move, and how agents keep the understanding layer current.</p>
+        
+                                <section class="diagram-section wide-section diagram-section--explainable" id="content-load-flow" aria-labelledby="content-load-flow-h" data-diagram="content-load-flow">
+                <h3 id="content-load-flow-h">Boot and frame sequencing</h3>
+                <p>From index.html through Engine init and prewarm into the per-frame fixed-step loop that ends in render.</p>
+
+                                <figure class="diagram-figure">
+                    <div class="diagram-scroll">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 420" role="img" aria-labelledby="bf-title bf-desc">
+  <title id="bf-title">Boot and frame sequencing</title>
+  <desc id="bf-desc">index.html loads main.js, which constructs the Engine. The Engine delegates dependency resolution to the Registry, main.js then calls shader prewarm, and each frame the Engine calls RenderSystem.render. Solid edges are verified from source. Each node and edge links to its written explanation.</desc>
+  <defs>
+    <marker id="bf-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4a45"/></marker>
+    <style>
+      .t { font-family:"IBM Plex Sans","Segoe UI",sans-serif; fill:#15201c; }
+      .box { fill:#e8f2ec; stroke:#7f968a; stroke-width:1.5; }
+      .core { fill:#fff8ef; stroke:#7f968a; stroke-width:1.5; }
+      .warm { fill:#f3e6d2; stroke:#8a5a24; stroke-width:1.5; }
+      .lbl { font-size:13px; font-weight:700; }
+      .sm { font-size:11px; fill:#45554e; }
+      .title { font-size:20px; font-weight:800; font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif; }
+      .arrow { stroke:#3d4a45; stroke-width:1.7; fill:none; marker-end:url(#bf-arrow); }
+      .hit { stroke:transparent; stroke-width:16; fill:none; }
+    </style>
+  </defs>
+  <rect width="860" height="420" fill="#f2efe8"/>
+  <text class="t title" x="28" y="36">Boot → frame loop</text>
+  <text class="t sm" x="28" y="56">Solid = verified from source. Select a box or arrow for its explanation.</text>
+
+  <a href="#node-entry-html" xlink:href="#node-entry-html" class="dnode" data-vibekb-node="entry-html">
+    <title>index.html — open explanation</title>
+    <rect class="t core" x="30" y="100" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="100" y="125" text-anchor="middle">index.html</text>
+    <text class="t sm" x="100" y="143" text-anchor="middle">canvas + entry</text>
+  </a>
+  <a href="#node-main-js" xlink:href="#node-main-js" class="dnode" data-vibekb-node="main-js">
+    <title>main.js — open explanation</title>
+    <rect class="t box" x="220" y="100" width="150" height="58" rx="8"/>
+    <text class="t lbl" x="295" y="125" text-anchor="middle">main.js</text>
+    <text class="t sm" x="295" y="143" text-anchor="middle">composition root</text>
+  </a>
+  <a href="#node-engine" xlink:href="#node-engine" class="dnode" data-vibekb-node="engine">
+    <title>Engine — open explanation</title>
+    <rect class="t box" x="420" y="100" width="150" height="58" rx="8"/>
+    <text class="t lbl" x="495" y="125" text-anchor="middle">Engine</text>
+    <text class="t sm" x="495" y="143" text-anchor="middle">ctx + loop</text>
+  </a>
+  <a href="#node-registry" xlink:href="#node-registry" class="dnode" data-vibekb-node="registry">
+    <title>Registry — open explanation</title>
+    <rect class="t core" x="420" y="210" width="150" height="58" rx="8"/>
+    <text class="t lbl" x="495" y="235" text-anchor="middle">Registry</text>
+    <text class="t sm" x="495" y="253" text-anchor="middle">deps + events</text>
+  </a>
+  <a href="#node-prewarm" xlink:href="#node-prewarm" class="dnode" data-vibekb-node="prewarm">
+    <title>Shader prewarm — open explanation</title>
+    <rect class="t warm" x="220" y="210" width="150" height="58" rx="8"/>
+    <text class="t lbl" x="295" y="235" text-anchor="middle">Prewarm</text>
+    <text class="t sm" x="295" y="253" text-anchor="middle">compile programs</text>
+  </a>
+  <a href="#node-render" xlink:href="#node-render" class="dnode" data-vibekb-node="render">
+    <title>RenderSystem — open explanation</title>
+    <rect class="t box" x="640" y="100" width="180" height="58" rx="8"/>
+    <text class="t lbl" x="730" y="125" text-anchor="middle">RenderSystem</text>
+    <text class="t sm" x="730" y="143" text-anchor="middle">HDR frame graph</text>
+  </a>
+
+  <a href="#edge-html-to-main" xlink:href="#edge-html-to-main" class="dedge" data-vibekb-edge="html-to-main">
+    <title>loads module — verified</title>
+    <line class="hit" x1="170" y1="129" x2="218" y2="129"/>
+    <line class="arrow" x1="170" y1="129" x2="218" y2="129"/>
+  </a>
+  <a href="#edge-main-to-engine" xlink:href="#edge-main-to-engine" class="dedge" data-vibekb-edge="main-to-engine">
+    <title>new Engine — verified</title>
+    <line class="hit" x1="370" y1="129" x2="418" y2="129"/>
+    <line class="arrow" x1="370" y1="129" x2="418" y2="129"/>
+  </a>
+  <a href="#edge-engine-to-registry" xlink:href="#edge-engine-to-registry" class="dedge" data-vibekb-edge="engine-to-registry">
+    <title>resolve deps — verified</title>
+    <line class="hit" x1="495" y1="158" x2="495" y2="208"/>
+    <line class="arrow" x1="495" y1="158" x2="495" y2="208"/>
+  </a>
+  <a href="#edge-main-to-prewarm" xlink:href="#edge-main-to-prewarm" class="dedge" data-vibekb-edge="main-to-prewarm">
+    <title>await prewarm — verified</title>
+    <line class="hit" x1="295" y1="158" x2="295" y2="208"/>
+    <line class="arrow" x1="295" y1="158" x2="295" y2="208"/>
+  </a>
+  <a href="#edge-engine-to-render" xlink:href="#edge-engine-to-render" class="dedge" data-vibekb-edge="engine-to-render">
+    <title>render each frame — verified</title>
+    <line class="hit" x1="570" y1="129" x2="638" y2="129"/>
+    <line class="arrow" x1="570" y1="129" x2="638" y2="129"/>
+  </a>
+
+  <text class="t sm" x="28" y="330">Frame order inside Engine.step: input → fixedUpdate (120 Hz) → update → lateUpdate → render</text>
+  <text class="t sm" x="28" y="352">Prewarm runs once after init (default on). FX self-warms later — see warning fx-self-warms-after-light-count.</text>
+</svg>                                            </div>
+                    <figcaption class="diagram-caption"><strong>What am I looking at?</strong> From index.html through Engine init and prewarm into the per-frame fixed-step loop that ends in render.</figcaption>
+                </figure>
+
+                                    <div class="diagram-explain" id="content-load-flow-explain">
+    <div class="dx-legend" role="note">
+        <span class="dx-legend__title">How to read this</span>
+        <span class="dx-legend__item"><span class="dx-swatch dx-swatch--solid" aria-hidden="true"></span> Solid line &mdash; verified from source</span>
+        <span class="dx-legend__item"><span class="dx-swatch dx-swatch--dashed" aria-hidden="true"></span> Dashed line &mdash; inferred from source</span>
+        <span class="dx-legend__hint text-soft">Select any box or arrow in the diagram to jump to its explanation.</span>
+    </div>
+
+    <h4 class="dx-heading" id="content-load-flow-nodes-h">Parts &mdash; what each one is</h4>
+    <p class="dx-heading-note text-soft">Each part explains why it appears, where it lives in the repository, and which files to read.</p>
+    <div class="dx-list" role="list">
+                    <section class="dx-card dx-node" role="listitem" id="node-entry-html" data-node="entry-html" tabindex="-1" aria-labelledby="node-entry-html-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-entry-html-h">index.html</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Provides the WebGL canvas, UI mount, and module entry script.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/boot-game.html">Boot the game</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">//</code>
+                                                <ul class="loc-tree"><li><code class="loc-file">index.html</code></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Entry point</span><code class="dx-file__path">index.html</code></div><p class="dx-file__reason">Loads src/main.js as the browser entry.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Canvas/UI shell and module entry to src/main.js.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/index.html" rel="noopener noreferrer">Open entry point <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-main-js" data-node="main-js" tabindex="-1" aria-labelledby="node-main-js-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-main-js-h">main.js composition root</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Builds config, constructs Engine, registers eleven subsystems, awaits init, prewarms, starts.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/boot-game.html">Boot the game</a> <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a> <a class="chip" href="../functionality/prewarm-shaders.html">Pre-warm shader programs before play</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><code class="loc-file">main.js</code></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Entry point</span><code class="dx-file__path">src/main.js</code></div><p class="dx-file__reason">Wires systems and boot handshake including __READY__.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Composition root: config, subsystem registration, prewarm, ready handshake.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/main.js" rel="noopener noreferrer">Open entry point <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-registry" data-node="registry" tabindex="-1" aria-labelledby="node-registry-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-registry-h">Registry</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Topologically sorts static deps and stores subsystem instances for ctx.get.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/core/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">core/</span><ul><li><code class="loc-file">registry.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/core/registry.js</code></div><p class="dx-file__reason">Implements add/resolve/get and the EventBus.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Subsystem registry + EventBus — the isolation mechanism.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/core/registry.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-engine" data-node="engine" tabindex="-1" aria-labelledby="node-engine-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-engine-h">Engine</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Owns shared context and sequences input, fixedUpdate, update, lateUpdate, render.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/run-frame-loop.html">Run the fixed-timestep frame loop</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/core/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">core/</span><ul><li><code class="loc-file">engine.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/core/engine.js</code></div><p class="dx-file__reason">Implements init/start/step frame order.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Frame loop, shared scenes/cameras/time/rng/events/input context.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/core/engine.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-prewarm" data-node="prewarm" tabindex="-1" aria-labelledby="node-prewarm-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-prewarm-h">Shader prewarm</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Compiles WebGL permutations before gameplay to avoid multi-second hitches.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/prewarm-shaders.html">Pre-warm shader programs before play</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/core/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">core/</span><ul><li><code class="loc-file">prewarm.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/core/prewarm.js</code></div><p class="dx-file__reason">Orchestrates compileAsync and subsystem prewarmMaterials hooks.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Shader pre-warm orchestration and pixel-neutrality constraints.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/core/prewarm.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                    <p class="dx-warn"><strong>&#9888; Warnings:</strong> <a class="chip" href="../why/warnings/fx-self-warms-after-light-count.html">FX must self-warm after light count settles</a></p>
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-render" data-node="render" tabindex="-1" aria-labelledby="node-render-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-render-h">RenderSystem</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Draws the HDR frame graph at the end of each step.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/render-hdr-frame.html">Render an HDR frame</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/render/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">render/</span><ul><li><code class="loc-file">index.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/render/index.js</code></div><p class="dx-file__reason">Owns WebGLRenderer and render().</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> HDR pipeline owner, light budget, viewmodel pass, public render API.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/render/index.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+            </div>
+
+    <h4 class="dx-heading" id="content-load-flow-edges-h">Connections &mdash; why they connect</h4>
+    <p class="dx-heading-note text-soft">Each connection names the concrete mechanism linking its two parts. The mechanism is the proof the relationship passed the explainability gate.</p>
+    <div class="dx-list" role="list">
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-html-to-main" data-edge="html-to-main" tabindex="-1" aria-labelledby="edge-html-to-main-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-html-to-main-h">
+                        <a class="dx-edge__endpoint" href="#node-entry-html">index.html</a>
+                        <span class="dx-mech">instantiates <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-main-js">main.js composition root</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">The HTML script tag loads src/main.js as an ES module, starting composition.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> index.html script type=module src=/src/main.js</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/boot-game.html">Boot the game</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">index.html</code></div><p class="dx-file__reason">Declares the module script src.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Canvas/UI shell and module entry to src/main.js.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/index.html" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-main-to-engine" data-edge="main-to-engine" tabindex="-1" aria-labelledby="edge-main-to-engine-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-main-to-engine-h">
+                        <a class="dx-edge__endpoint" href="#node-main-js">main.js composition root</a>
+                        <span class="dx-mech">instantiates <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-engine">Engine</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">main.js constructs Engine with the canvas and config, then adds subsystem classes.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> src/main.js constructs Engine and registers systems</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/boot-game.html">Boot the game</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/main.js</code></div><p class="dx-file__reason">Calls new Engine and engine.add(...).</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Composition root: config, subsystem registration, prewarm, ready handshake.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/main.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-engine-to-registry" data-edge="engine-to-registry" tabindex="-1" aria-labelledby="edge-engine-to-registry-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-engine-to-registry-h">
+                        <a class="dx-edge__endpoint" href="#node-engine">Engine</a>
+                        <span class="dx-mech">delegates to <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-registry">Registry</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Engine.init asks Registry.resolve to topo-sort subsystems before awaiting each init.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> engine.js init uses registry.resolve()</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/core/engine.js</code></div><p class="dx-file__reason">init() calls this.registry.resolve().</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Frame loop, shared scenes/cameras/time/rng/events/input context.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/core/engine.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-main-to-prewarm" data-edge="main-to-prewarm" tabindex="-1" aria-labelledby="edge-main-to-prewarm-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-main-to-prewarm-h">
+                        <a class="dx-edge__endpoint" href="#node-main-js">main.js composition root</a>
+                        <span class="dx-mech">calls <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-prewarm">Shader prewarm</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">After init, main.js awaits prewarm(engine) unless ?prewarm=0.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> src/main.js prewarm call</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/prewarm-shaders.html">Pre-warm shader programs before play</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/main.js</code></div><p class="dx-file__reason">Invokes prewarm after engine.init.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Composition root: config, subsystem registration, prewarm, ready handshake.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/main.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                    <p class="dx-warn"><strong>&#9888; Warnings:</strong> <a class="chip" href="../why/warnings/fx-self-warms-after-light-count.html">FX must self-warm after light count settles</a></p>
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-engine-to-render" data-edge="engine-to-render" tabindex="-1" aria-labelledby="edge-engine-to-render-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-engine-to-render-h">
+                        <a class="dx-edge__endpoint" href="#node-engine">Engine</a>
+                        <span class="dx-mech">calls <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-render">RenderSystem</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Engine.step ends by calling renderSystem.render(ctx) after lateUpdate.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> engine.js step() render call</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/run-frame-loop.html">Run the fixed-timestep frame loop</a> <a class="chip" href="../functionality/render-hdr-frame.html">Render an HDR frame</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/core/engine.js</code></div><p class="dx-file__reason">step() peeks render and calls render().</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Frame loop, shared scenes/cameras/time/rng/events/input context.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/core/engine.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+            </div>
+</div>
+                
+                <dl class="diagram-meta reading-column">
+                                            <dt>Diagram type</dt>
+                        <dd>Startup flow</dd>
+                                        <dt>Verification</dt>
+                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                            <dt>Source evidence</dt>
+                        <dd>traced from src/main.js and src/core/engine.js</dd>
+                                                                <dt>Last verified against source</dt>
+                        <dd>2026-07-26</dd>
+                                                                <dt>Uncertainty</dt>
+                        <dd>Exact wall-clock boot duration varies by GPU/driver and was not re-measured in this session.</dd>
+                                    </dl>
+
+                                                    <div class="related-diagrams reading-column">
+                                                    <p><strong>Related functionality:</strong> <a class="chip" href="../functionality/boot-game.html">Boot the game</a> <a class="chip" href="../functionality/register-subsystems.html">Register and resolve subsystems</a> <a class="chip" href="../functionality/prewarm-shaders.html">Pre-warm shader programs before play</a> <a class="chip" href="../functionality/run-frame-loop.html">Run the fixed-timestep frame loop</a> <a class="chip" href="../functionality/render-hdr-frame.html">Render an HDR frame</a></p>
+                                                                                            </div>
+                            </section>
+                                <section class="diagram-section wide-section diagram-section--explainable" id="combat-signal-flow" aria-labelledby="combat-signal-flow-h" data-diagram="combat-signal-flow">
+                <h3 id="combat-signal-flow-h">Combat signal flow</h3>
+                <p>How a shot becomes impacts, damage, and presentation across weapons, physics, the target, FX, audio, and UI.</p>
+
+                                <figure class="diagram-figure">
+                    <div class="diagram-scroll">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 460" role="img" aria-labelledby="cs-title cs-desc">
+  <title id="cs-title">Combat signal flow</title>
+  <desc id="cs-desc">Weapons emit fire into physics for authoritative impacts and damage. Targets apply damage themselves. FX, audio, and UI listen to the same events for presentation. Solid edges are verified from source.</desc>
+  <defs>
+    <marker id="cs-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4a45"/></marker>
+    <style>
+      .t { font-family:"IBM Plex Sans","Segoe UI",sans-serif; fill:#15201c; }
+      .auth { fill:#e7eef8; stroke:#4d6a8a; stroke-width:1.5; }
+      .act { fill:#e8f2ec; stroke:#7f968a; stroke-width:1.5; }
+      .pres { fill:#fff8ef; stroke:#7f968a; stroke-width:1.5; }
+      .lbl { font-size:13px; font-weight:700; }
+      .sm { font-size:11px; fill:#45554e; }
+      .title { font-size:20px; font-weight:800; font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif; }
+      .arrow { stroke:#3d4a45; stroke-width:1.7; fill:none; marker-end:url(#cs-arrow); }
+      .hit { stroke:transparent; stroke-width:16; fill:none; }
+    </style>
+  </defs>
+  <rect width="900" height="460" fill="#f2efe8"/>
+  <text class="t title" x="28" y="36">Combat signals</text>
+  <text class="t sm" x="28" y="56">Intent → authority → target application → presentation. Select any element for details.</text>
+
+  <a href="#node-weapons" xlink:href="#node-weapons" class="dnode" data-vibekb-node="weapons">
+    <title>Weapons — open explanation</title>
+    <rect class="t act" x="40" y="110" width="150" height="64" rx="8"/>
+    <text class="t lbl" x="115" y="138" text-anchor="middle">Weapons</text>
+    <text class="t sm" x="115" y="156" text-anchor="middle">emit weapon:fire</text>
+  </a>
+  <a href="#node-physics" xlink:href="#node-physics" class="dnode" data-vibekb-node="physics">
+    <title>Physics — open explanation</title>
+    <rect class="t auth" x="280" y="110" width="160" height="64" rx="8"/>
+    <text class="t lbl" x="360" y="138" text-anchor="middle">Physics</text>
+    <text class="t sm" x="360" y="156" text-anchor="middle">impacts + damage:dealt</text>
+  </a>
+  <a href="#node-target" xlink:href="#node-target" class="dnode" data-vibekb-node="target">
+    <title>Target — open explanation</title>
+    <rect class="t act" x="540" y="110" width="160" height="64" rx="8"/>
+    <text class="t lbl" x="620" y="138" text-anchor="middle">Target</text>
+    <text class="t sm" x="620" y="156" text-anchor="middle">applies health</text>
+  </a>
+  <a href="#node-fx" xlink:href="#node-fx" class="dnode" data-vibekb-node="fx">
+    <title>FX — open explanation</title>
+    <rect class="t pres" x="200" y="280" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="270" y="305" text-anchor="middle">FX</text>
+    <text class="t sm" x="270" y="323" text-anchor="middle">particles / decals</text>
+  </a>
+  <a href="#node-audio" xlink:href="#node-audio" class="dnode" data-vibekb-node="audio">
+    <title>Audio — open explanation</title>
+    <rect class="t pres" x="380" y="280" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="450" y="305" text-anchor="middle">Audio</text>
+    <text class="t sm" x="450" y="323" text-anchor="middle">Web Audio synth</text>
+  </a>
+  <a href="#node-ui" xlink:href="#node-ui" class="dnode" data-vibekb-node="ui">
+    <title>UI HUD — open explanation</title>
+    <rect class="t pres" x="560" y="280" width="140" height="58" rx="8"/>
+    <text class="t lbl" x="630" y="305" text-anchor="middle">UI HUD</text>
+    <text class="t sm" x="630" y="323" text-anchor="middle">hitmarkers / hurt</text>
+  </a>
+
+  <a href="#edge-weapons-emits-physics" xlink:href="#edge-weapons-emits-physics" class="dedge" data-vibekb-edge="weapons-emits-physics">
+    <title>weapon:fire / ballistics — verified</title>
+    <line class="hit" x1="190" y1="142" x2="278" y2="142"/>
+    <line class="arrow" x1="190" y1="142" x2="278" y2="142"/>
+  </a>
+  <a href="#edge-physics-emits-target" xlink:href="#edge-physics-emits-target" class="dedge" data-vibekb-edge="physics-emits-target">
+    <title>damage:dealt — verified</title>
+    <line class="hit" x1="440" y1="142" x2="538" y2="142"/>
+    <line class="arrow" x1="440" y1="142" x2="538" y2="142"/>
+  </a>
+  <a href="#edge-weapons-emits-fx" xlink:href="#edge-weapons-emits-fx" class="dedge" data-vibekb-edge="weapons-emits-fx">
+    <title>weapon:fire to FX — verified</title>
+    <line class="hit" x1="115" y1="174" x2="250" y2="278"/>
+    <line class="arrow" x1="115" y1="174" x2="250" y2="278"/>
+  </a>
+  <a href="#edge-physics-emits-fx" xlink:href="#edge-physics-emits-fx" class="dedge" data-vibekb-edge="physics-emits-fx">
+    <title>bullet:impact to FX — verified</title>
+    <line class="hit" x1="360" y1="174" x2="290" y2="278"/>
+    <line class="arrow" x1="360" y1="174" x2="290" y2="278"/>
+  </a>
+  <a href="#edge-events-to-audio" xlink:href="#edge-events-to-audio" class="dedge" data-vibekb-edge="events-to-audio">
+    <title>weapon:fire to Audio — verified</title>
+    <line class="hit" x1="160" y1="174" x2="430" y2="278"/>
+    <line class="arrow" x1="160" y1="174" x2="430" y2="278"/>
+  </a>
+  <a href="#edge-target-to-ui" xlink:href="#edge-target-to-ui" class="dedge" data-vibekb-edge="target-to-ui">
+    <title>damage:taken to UI — verified</title>
+    <line class="hit" x1="620" y1="174" x2="630" y2="278"/>
+    <line class="arrow" x1="620" y1="174" x2="630" y2="278"/>
+  </a>
+
+  <text class="t sm" x="28" y="390">Rule: emitters do not also subtract health. UI filters player-targeted damage:dealt before hitmarkers.</text>
+  <text class="t sm" x="28" y="412">Viewmodel lighting mismatch is a separate presentation risk — see warning viewmodel-light-rig-overbright.</text>
+</svg>                                            </div>
+                    <figcaption class="diagram-caption"><strong>What am I looking at?</strong> How a shot becomes impacts, damage, and presentation across weapons, physics, the target, FX, audio, and UI.</figcaption>
+                </figure>
+
+                                    <div class="diagram-explain" id="combat-signal-flow-explain">
+    <div class="dx-legend" role="note">
+        <span class="dx-legend__title">How to read this</span>
+        <span class="dx-legend__item"><span class="dx-swatch dx-swatch--solid" aria-hidden="true"></span> Solid line &mdash; verified from source</span>
+        <span class="dx-legend__item"><span class="dx-swatch dx-swatch--dashed" aria-hidden="true"></span> Dashed line &mdash; inferred from source</span>
+        <span class="dx-legend__hint text-soft">Select any box or arrow in the diagram to jump to its explanation.</span>
+    </div>
+
+    <h4 class="dx-heading" id="combat-signal-flow-nodes-h">Parts &mdash; what each one is</h4>
+    <p class="dx-heading-note text-soft">Each part explains why it appears, where it lives in the repository, and which files to read.</p>
+    <div class="dx-list" role="list">
+                    <section class="dx-card dx-node" role="listitem" id="node-weapons" data-node="weapons" tabindex="-1" aria-labelledby="node-weapons-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-weapons-h">Weapons</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Accepts fire input, plays viewmodel recoil, emits weapon:fire and starts projectile presentation.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/fire-weapon.html">Fire the current weapon</a> <a class="chip" href="../functionality/simulate-ballistics.html">Simulate travelling ballistics</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/weapons/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">weapons/</span><ul><li><code class="loc-file">index.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/weapons/index.js</code></div><p class="dx-file__reason">tryFire emits weapon:fire and drives ballistics.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Weapons facade: fire/reload/ADS/swap + events.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/weapons/index.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                    <p class="dx-warn"><strong>&#9888; Warnings:</strong> <a class="chip" href="../why/warnings/viewmodel-light-rig-overbright.html">Viewmodel light rig is ~20× over-bright vs the world</a></p>
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-physics" data-node="physics" tabindex="-1" aria-labelledby="node-physics-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-physics-h">Physics</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Authoritative ray/penetration queries; emits bullet:impact and damage:dealt.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/penetrate-surfaces.html">Penetrate multi-layer surfaces</a> <a class="chip" href="../functionality/simulate-ballistics.html">Simulate travelling ballistics</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/physics/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">physics/</span><ul><li><code class="loc-file">index.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/physics/index.js</code></div><p class="dx-file__reason">fireBullet emits impact/damage events.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Physics public API: BVH, characters, bullets, ragdolls, events.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/physics/index.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-target" data-node="target" tabindex="-1" aria-labelledby="node-target-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-target-h">Target (player/AI)</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Listens for damage:dealt aimed at itself and applies health changes.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/track-player-health.html">Track player health and damage</a> <a class="chip" href="../functionality/spawn-drive-ai.html">Spawn and drive enemy AI</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/player · src/ai/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">player/</span><ul><li><code class="loc-file">health.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/player/health.js</code></div><p class="dx-file__reason">Applies damage and emits damage:taken.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/player/health.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-fx" data-node="fx" tabindex="-1" aria-labelledby="node-fx-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-fx-h">FX</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Spawns tracers, impacts, decals, muzzle flash from combat events.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/spawn-combat-fx.html">Spawn combat FX</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/fx/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">fx/</span><ul><li><code class="loc-file">index.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/fx/index.js</code></div><p class="dx-file__reason">Subscribes to weapon/bullet/explosion events.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> FX event wiring, budgets, deferred self-prewarm.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/fx/index.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-audio" data-node="audio" tabindex="-1" aria-labelledby="node-audio-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-audio-h">Audio</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Synthesizes shots, impacts, and hurt cues from the same events.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/synthesize-audio.html">Synthesize game audio</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/audio/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">audio/</span><ul><li><code class="loc-file">index.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/audio/index.js</code></div><p class="dx-file__reason">Event listeners drive Web Audio voices.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Web Audio synthesis graph and event listeners.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/audio/index.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-node" role="listitem" id="node-ui" data-node="ui" tabindex="-1" aria-labelledby="node-ui-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title" id="node-ui-h">UI HUD</h5>
+                                            <span class="badge badge--ok">Verified from source</span>                                    </div>
+                <p class="dx-card__purpose">Shows hitmarkers, damage indicators, ammo, and killfeed; filters player-targeted damage:dealt.</p>
+
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/render-hud.html">Render the HUD and menus</a></p>
+                
+                                                    <div class="dx-where">
+                        <span class="dx-where__label">Where it lives</span>
+                                                    <code class="dx-where__path">src/ui/</code>
+                                                <ul class="loc-tree"><li><span class="loc-dir">src/</span><ul><li><span class="loc-dir">ui/</span><ul><li><code class="loc-file">index.js</code></li></ul></li></ul></li></ul>                    </div>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files that implement or support it</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Primary implementation</span><code class="dx-file__path">src/ui/index.js</code></div><p class="dx-file__reason">HUD event filters and widget updates.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> HUD/menu orchestration and event filters.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/ui/index.js" rel="noopener noreferrer">Open implementation <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+            </div>
+
+    <h4 class="dx-heading" id="combat-signal-flow-edges-h">Connections &mdash; why they connect</h4>
+    <p class="dx-heading-note text-soft">Each connection names the concrete mechanism linking its two parts. The mechanism is the proof the relationship passed the explainability gate.</p>
+    <div class="dx-list" role="list">
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-weapons-emits-physics" data-edge="weapons-emits-physics" tabindex="-1" aria-labelledby="edge-weapons-emits-physics-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-weapons-emits-physics-h">
+                        <a class="dx-edge__endpoint" href="#node-weapons">Weapons</a>
+                        <span class="dx-mech">emits <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-physics">Physics</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Weapons emit weapon:fire and ask physics/ballistics to resolve hits; physics owns impact authority.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> weapons/index.js emit weapon:fire; physics fireBullet</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/fire-weapon.html">Fire the current weapon</a> <a class="chip" href="../functionality/simulate-ballistics.html">Simulate travelling ballistics</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/weapons/index.js</code></div><p class="dx-file__reason">Emits weapon:fire with origin/dir/seed.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Weapons facade: fire/reload/ADS/swap + events.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/weapons/index.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-physics-emits-target" data-edge="physics-emits-target" tabindex="-1" aria-labelledby="edge-physics-emits-target-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-physics-emits-target-h">
+                        <a class="dx-edge__endpoint" href="#node-physics">Physics</a>
+                        <span class="dx-mech">emits <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-target">Target (player/AI)</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Physics emits damage:dealt; the target listener applies health — emitters do not also subtract.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> physics/index.js damage:dealt emit; player listens</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/penetrate-surfaces.html">Penetrate multi-layer surfaces</a> <a class="chip" href="../functionality/track-player-health.html">Track player health and damage</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/physics/index.js</code></div><p class="dx-file__reason">Emits damage:dealt after a damaging impact.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Physics public API: BVH, characters, bullets, ragdolls, events.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/physics/index.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-weapons-emits-fx" data-edge="weapons-emits-fx" tabindex="-1" aria-labelledby="edge-weapons-emits-fx-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-weapons-emits-fx-h">
+                        <a class="dx-edge__endpoint" href="#node-weapons">Weapons</a>
+                        <span class="dx-mech">emits <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-fx">FX</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">FX listens for weapon:fire (and related events) to spawn muzzle flash and shells.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> fx/index.js event subscriptions</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/spawn-combat-fx.html">Spawn combat FX</a> <a class="chip" href="../functionality/fire-weapon.html">Fire the current weapon</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Callee</span><code class="dx-file__path">src/fx/index.js</code></div><p class="dx-file__reason">Subscribes to weapon:fire.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> FX event wiring, budgets, deferred self-prewarm.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/fx/index.js" rel="noopener noreferrer">View callee <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-physics-emits-fx" data-edge="physics-emits-fx" tabindex="-1" aria-labelledby="edge-physics-emits-fx-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-physics-emits-fx-h">
+                        <a class="dx-edge__endpoint" href="#node-physics">Physics</a>
+                        <span class="dx-mech">emits <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-fx">FX</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Impact events carry surface/normal/point so FX can place decals and particles.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> physics bullet:impact emit</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/spawn-combat-fx.html">Spawn combat FX</a> <a class="chip" href="../functionality/penetrate-surfaces.html">Penetrate multi-layer surfaces</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Caller</span><code class="dx-file__path">src/physics/index.js</code></div><p class="dx-file__reason">Emits bullet:impact on entry/exit.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Physics public API: BVH, characters, bullets, ragdolls, events.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/physics/index.js" rel="noopener noreferrer">View caller <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-events-to-audio" data-edge="events-to-audio" tabindex="-1" aria-labelledby="edge-events-to-audio-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-events-to-audio-h">
+                        <a class="dx-edge__endpoint" href="#node-weapons">Weapons</a>
+                        <span class="dx-mech">emits <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-audio">Audio</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Audio synthesizes shots from weapon:fire after the AudioContext is unlocked by a user gesture.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> audio/index.js listeners list</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/synthesize-audio.html">Synthesize game audio</a> <a class="chip" href="../functionality/fire-weapon.html">Fire the current weapon</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Callee</span><code class="dx-file__path">src/audio/index.js</code></div><p class="dx-file__reason">Listens for weapon:fire and related events.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> Web Audio synthesis graph and event listeners.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/audio/index.js" rel="noopener noreferrer">View callee <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+                    <section class="dx-card dx-edge dx-edge--verified" role="listitem" id="edge-target-to-ui" data-edge="target-to-ui" tabindex="-1" aria-labelledby="edge-target-to-ui-h">
+                <div class="dx-card__head">
+                    <h5 class="dx-card__title dx-edge__title" id="edge-target-to-ui-h">
+                        <a class="dx-edge__endpoint" href="#node-target">Target (player/AI)</a>
+                        <span class="dx-mech">emits <span aria-hidden="true">&rarr;</span></span>
+                        <a class="dx-edge__endpoint" href="#node-ui">UI HUD</a>
+                    </h5>
+                    <span class="dx-verif"><span class="badge badge--ok">Verified from source</span> <span class="badge badge--ok">Solid line</span></span>
+                </div>
+                <p class="dx-card__purpose">Player health emits damage:taken which UI uses for hurt indicators; UI also filters damage:dealt for hitmarkers.</p>
+
+                                    <p class="dx-basis"><strong>Basis for the inference:</strong> player/health.js emit; ui/index.js handlers</p>
+                
+                                    <p class="dx-rel"><strong>Related functionality:</strong> <a class="chip" href="../functionality/render-hud.html">Render the HUD and menus</a> <a class="chip" href="../functionality/track-player-health.html">Track player health and damage</a></p>
+                
+                                    <div class="dx-files">
+                        <span class="dx-files__label">Files behind this connection</span>
+                        <ul class="dx-files__list">
+                                                            <li class="dx-file"><div class="dx-file__head"><span class="dx-file__role">Callee</span><code class="dx-file__path">src/ui/index.js</code></div><p class="dx-file__reason">Handles damage:taken and filtered damage:dealt.</p><p class="dx-file__canon text-soft"><span class="dx-file__canon-label">Canonical purpose:</span> HUD/menu orchestration and event filters.</p><p class="dx-file__link"><a href="https://github.com/cubixmeow-commits/VibeKB-claude-of-duty/blob/d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853/src/ui/index.js" rel="noopener noreferrer">View callee <span aria-hidden="true">↗</span></a></p></li>                                                    </ul>
+                    </div>
+                
+                                            </section>
+            </div>
+</div>
+                
+                <dl class="diagram-meta reading-column">
+                                            <dt>Diagram type</dt>
+                        <dd>Request flow</dd>
+                                        <dt>Verification</dt>
+                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                            <dt>Source evidence</dt>
+                        <dd>traced from event emits/listeners in weapons, physics, player, fx, audio, ui</dd>
+                                                                <dt>Last verified against source</dt>
+                        <dd>2026-07-26</dd>
+                                                                <dt>Uncertainty</dt>
+                        <dd>Exact damage numbers and AI accuracy tuning were not runtime-verified.</dd>
+                                    </dl>
+
+                                                    <div class="related-diagrams reading-column">
+                                                    <p><strong>Related functionality:</strong> <a class="chip" href="../functionality/fire-weapon.html">Fire the current weapon</a> <a class="chip" href="../functionality/simulate-ballistics.html">Simulate travelling ballistics</a> <a class="chip" href="../functionality/penetrate-surfaces.html">Penetrate multi-layer surfaces</a> <a class="chip" href="../functionality/track-player-health.html">Track player health and damage</a> <a class="chip" href="../functionality/spawn-combat-fx.html">Spawn combat FX</a> <a class="chip" href="../functionality/synthesize-audio.html">Synthesize game audio</a> <a class="chip" href="../functionality/render-hud.html">Render the HUD and menus</a></p>
+                                                                            <p><strong>Related warnings:</strong> <a class="chip" href="../why/warnings/viewmodel-light-rig-overbright.html">Viewmodel light rig is ~20× over-bright vs the world</a></p>
+                                                                    </div>
+                            </section>
+                                <section class="diagram-section wide-section" id="self-maintenance-loop" aria-labelledby="self-maintenance-loop-h">
+                <h3 id="self-maintenance-loop-h">Agent maintenance loop</h3>
+                <p>How an agent should keep this repository&#039;s VibeKB model honest after code changes — detect drift, update records, validate, regenerate /docs.</p>
+
+                                <figure class="diagram-figure">
+                    <div class="diagram-scroll">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="sm-title sm-desc">
+  <title id="sm-title">Agent maintenance loop for this repository</title>
+  <desc id="sm-desc">After code changes, an agent runs vibekb check, updates the .vibekb model for affected functionality, validates, and regenerates the static /docs snapshot.</desc>
+  <defs>
+    <marker id="sm-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3d4a45"/></marker>
+    <style>
+      .t { font-family:"IBM Plex Sans","Segoe UI",sans-serif; fill:#15201c; }
+      .box { fill:#e8f2ec; stroke:#7f968a; stroke-width:1.5; }
+      .lbl { font-size:13px; font-weight:700; }
+      .sm { font-size:11px; fill:#45554e; }
+      .title { font-size:18px; font-weight:800; }
+      .arrow { stroke:#3d4a45; stroke-width:1.7; fill:none; marker-end:url(#sm-arrow); }
+    </style>
+  </defs>
+  <rect width="760" height="280" fill="#f2efe8"/>
+  <text class="t title" x="24" y="34">Keep the model honest</text>
+  <text class="t sm" x="24" y="54">Process diagram for agents — not a gameplay call graph.</text>
+  <rect class="t box" x="30" y="100" width="150" height="58" rx="8"/>
+  <text class="t lbl" x="105" y="125" text-anchor="middle">Code changes</text>
+  <text class="t sm" x="105" y="143" text-anchor="middle">src/ or tools/</text>
+  <rect class="t box" x="220" y="100" width="150" height="58" rx="8"/>
+  <text class="t lbl" x="295" y="125" text-anchor="middle">vibekb check</text>
+  <text class="t sm" x="295" y="143" text-anchor="middle">drift + validate</text>
+  <rect class="t box" x="410" y="100" width="150" height="58" rx="8"/>
+  <text class="t lbl" x="485" y="125" text-anchor="middle">Update .vibekb</text>
+  <text class="t sm" x="485" y="143" text-anchor="middle">affected records</text>
+  <rect class="t box" x="600" y="100" width="140" height="58" rx="8"/>
+  <text class="t lbl" x="670" y="125" text-anchor="middle">Generate /docs</text>
+  <text class="t sm" x="670" y="143" text-anchor="middle">static snapshot</text>
+  <line class="arrow" x1="180" y1="129" x2="218" y2="129"/>
+  <line class="arrow" x1="370" y1="129" x2="408" y2="129"/>
+  <line class="arrow" x1="560" y1="129" x2="598" y2="129"/>
+  <text class="t sm" x="24" y="210">Also re-run topology-aware validation after diagram edits. Never hand-edit generated /docs HTML.</text>
+  <text class="t sm" x="24" y="232">Game behaviour must not be changed by VibeKB maintenance.</text>
+</svg>                                            </div>
+                    <figcaption class="diagram-caption"><strong>What am I looking at?</strong> How an agent should keep this repository&#039;s VibeKB model honest after code changes — detect drift, update records, validate, regenerate /docs.</figcaption>
+                </figure>
+
+                
+                <dl class="diagram-meta reading-column">
+                                            <dt>Diagram type</dt>
+                        <dd>Code architecture</dd>
+                                        <dt>Verification</dt>
+                    <dd><span class="badge badge--ok">Verified from source</span></dd>
+                                            <dt>Source evidence</dt>
+                        <dd>Describes the VibeKB maintenance workflow applied to this repository; not a game runtime path.</dd>
+                                                                <dt>Last verified against source</dt>
+                        <dd>2026-07-26</dd>
+                                                                <dt>Uncertainty</dt>
+                        <dd>Exact vibekb CLI UX may change with VibeKB upgrades; follow installed reference docs.</dd>
+                                    </dl>
+
+                                                    <div class="related-diagrams reading-column">
+                                                    <p><strong>Related functionality:</strong> <a class="chip" href="../functionality/boot-game.html">Boot the game</a> <a class="chip" href="../functionality/capture-deterministic-shots.html">Capture deterministic screenshots</a> <a class="chip" href="../functionality/gate-visual-regressions.html">Gate visual regressions with imagediff</a></p>
+                                                                                            </div>
+                            </section>
+            
+    </article>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap site-footer__inner">
+                <p><strong>VibeKB</strong> — Understand what your software is doing.</p>
+                <p class="muted">
+                    A living explanation generated from repository-owned content in <code>.vibekb/</code>.
+                    <a href="../index.html">About VibeKB</a>
+                </p>
+                <p class="muted site-footer__provenance">Static snapshot · generated 2026-07-26 20:20 UTC · source commit d9b237b75c9304ab8d9ef4cfa0c3568c7c11a853 (2026-07-25) · not auto-updating</p>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="../assets/js/guide.js" defer></script>
+</body>
+</html>
